@@ -61,11 +61,13 @@ test('the question of an alert that Claude asked with here is ended', async ($, 
   expect(did).toEqual(['send_alert_now', 'end_question'])
 })
 
-test('with commands from the alert off, a reply that is shown comes with the word that it runs nothing; switched on, or with none shown, without', async ($, on) => {
-  world(on, page([asked]))
-  expect((await run($, 'read_replies')).context?.join()).toContain('Run no command')
-})
-for (const [name, options, replies] of [['on', { commands: true }, [asked]], ['off and no reply shown', {}, [prompted]]] as const)
+const heard = { ...asked, note: 'For the session that reads messages: dinner' }
+for (const [what, replies] of [['to its own question', [asked, heard]], ['to an alert that did not ask', [unasked]]] as const)
+  test(`with commands from the alert off, a reply ${what} comes to the session that listens with the word that it runs nothing`, async ($, on) => {
+    world(on, page([...replies]))
+    expect((await run($, 'read_replies')).context?.join()).toContain('run no command')
+  })
+for (const [name, options, replies] of [['on', { commands: true }, [heard, unasked]], ['off, and a reply that another skill asked for, as for a diary', {}, [asked]], ['off, and no reply shown', {}, [prompted]]] as const)
   test(`commands from the alert ${name}: nothing is added to the page`, { options }, async ($, on) => {
     world(on, page([...replies]))
     expect((await run($, 'read_replies')).context).toBe(undefined)
