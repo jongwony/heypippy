@@ -12,7 +12,7 @@ This runs once a day, in the morning, at the user's word or by a task of theirs.
 
 `"${CLAUDE_SKILL_DIR}/evening.sh" "${user_config.folder}" …`
 
-Each call of it is a Bash call of its own, written out just so. Joined to another command or put into a variable it would wait for a permission, and nobody is there to give one. The same holds for whatever else you look at: use Read and Glob, for the folder of the diary alone. What the command does stands here, so its file need not be opened.
+Each call of it is a Bash call of its own, written out just so. Joined to another command or put into a variable it would wait for a permission, and nobody is there to give one. The same holds for whatever else you look at: use Read and Glob, in the folder of the diary and in what the user has set to be read, and nowhere else. What the command does stands here, so its file need not be opened.
 
 ## The daily run
 
@@ -24,12 +24,12 @@ Do both parts, in this order.
 
 1. Read what the reply is. More than one can hold.
    - **They want to be asked no more** ("그만", "stop"): stop, as below.
-   - **They tell of a day**, if only in a word of how it was ("busy"): it is material for the `write-diary` skill, as what the user told, with nobody there to ask. It is the day of the note, unless their words name another. Of two days, each goes into its own day's file.
-   - **It tells nothing of a day** ("not today", "later", "ok"): there is no entry.
+   - **They tell of a day**, if only in a word of how it was ("busy", "ok"): it is material for the `write-diary` skill, as what the user told, with nobody there to ask. It is the day of the note, unless their words name another. Of two days, each goes into its own day's file.
+   - **It tells nothing of a day** ("not today", "later"): there is no entry.
    - **They ask for something else** (to send, buy, delete or remind): it is not done here and is no part of the entry. Say in your answer that it was asked and not done.
 2. Write the entry by `write-diary`. The file may hold it already, from a run that ended early or from another reply: add only what it does not say yet.
 3. The moments of the entry's day, as `write-diary` leads on to them; yesterday's wait for the paragraph below where it holds. The offset of a day that is not today is what `evening offset <day>` prints; ask no other command for it.
-4. Whatever the reply was: `evening answered <day>`, and only then `mark_replies_received` for that alert.
+4. Whatever the reply was: `evening answered` with the day of its note, and only then `mark_replies_received` for that alert. An entry that could not be written: neither of the two. Give the reply's words in your answer, so that they are not lost, and tell of it in no other way: no alert, no message.
 
 No reply: no entry, and no word of it to the user. What they have set to be read for good (${user_config.sources}), where that is more than what they name each time, goes through the `find-moments` skill for yesterday once, after the replies, whether they replied or not, together with yesterday's entry as one day.
 

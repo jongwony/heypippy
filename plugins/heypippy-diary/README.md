@@ -50,7 +50,7 @@ Hey Pippy asks once, at 9 pm: "How was your day?" You type a line into the notif
    ```
    It writes the entry from your reply and sets the question of that evening.
 
-**To have it done by itself**, make a daily task in the Claude desktop app: 07:00, your diary folder, "Accept edits" as its permission mode, and that sentence as its prompt. Press **Run now** once and stay with it. For whatever it asks permission, choose "always allow": a later run that has to ask waits there until you answer. Nobody has tried it with this plugin yet, so see that the entry of the first morning is there.
+**To have it done by itself**, make a daily task in the Claude desktop app that runs on this computer: under **Advanced settings** turn on **Only on this computer** (where the app offers **Local** and **Cloud**, choose **Local**), then pick your diary folder, Daily at 07:00, "Accept edits" as its permission mode, and that sentence as its instructions. A cloud task cannot reach the folder. Press **Run now** once and stay with it. For whatever it asks permission, choose "always allow": a later run that has to ask waits there until you answer. Nobody has tried it with this plugin yet, so see that the entry of the first morning is there.
 
 - **No reply, no entry**, and no second ring. After three evenings without a reply it stops by itself.
 - **To stop it, reply "stop".** It is read the next morning. A "stop" written after that morning's run still lets that evening's question ring once; so does a connection that may not change its alerts. Another hour: `/config`, "Evening question".
@@ -58,7 +58,7 @@ Hey Pippy asks once, at 9 pm: "How was your day?" You type a line into the notif
 - One task is enough: where you let it read your notes or your Bee for good, it looks there for yesterday's moments too. That has not been tried in such a task: the run you watch shows what it asks permission for.
 - A day on which it was not run by 9 pm has no question, and what you replied the evening before can be lost: Hey Pippy erases a reply a day after a session of yours first saw it. A task of the desktop app runs while the app is open and the computer is awake; a missed one is made up for at the next start.
 - A diary folder whose name holds `"`, `$`, a backtick or `\` is not for this: what the evening question keeps of its evenings would land in a folder of another name.
-- Your reply passes through Hey Pippy's server and is erased there once the entry is written.
+- Your reply passes through Hey Pippy's server. It is erased there once the morning's run has written the entry, and otherwise a day after a session of yours first read it, or seven days after you wrote it if none did.
 - To reply you need version 0.3.0 of the app. Tried so far in Claude Code, with a pretended server and invented evenings; not with an iPhone.
 
 ## From your notes, your Bee or your calendar, by itself

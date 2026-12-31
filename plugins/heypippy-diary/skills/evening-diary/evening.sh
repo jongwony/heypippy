@@ -16,8 +16,9 @@ record="$folder/evening.txt"
 isday() { case "${1:-}" in [0-9][0-9][0-9][0-9]-[0-1][0-9]-[0-3][0-9]) ;; *) usage "a day is written 2026-12-30" ;; esac; }
 none() { echo "none: $1"; exit 0; }
 add() { mkdir -p "$folder"; echo "$1" >> "$record"; }
-last() { [ ! -f "$record" ] || tail -n 1 "$record"; }
 rewrite() { [ ! -f "$record" ] || { awk "$@" "$record" > "$record.new" && mv "$record.new" "$record"; }; }
+# Whether it is on: what the last "begun" or "stopped" says, whatever was noted after it.
+state() { [ ! -f "$record" ] || awk '$1 == "begun" { s = "on" } $1 == "stopped" { s = "off" } END { print s }' "$record"; }
 language() { [ ! -f "$record" ] || awk '$1 == "begun" { l = $2 } END { print l }' "$record"; }
 # Whether the minute $1, as 21:00+09:00, has come.
 come() { awk -v at="$1" -v now="$(date +%H%M%z)" 'BEGIN {
@@ -27,8 +28,8 @@ come() { awk -v at="$1" -v now="$(date +%H%M%z)" 'BEGIN {
 
 case "$command" in
   begin) case "${1:-}" in ko | en) ;; *) usage "the language is ko or en" ;; esac
-    case "$(last)" in "" | stopped*) add "begun $1" ;; esac ;;
-  stop) case "$(last)" in stopped*) ;; *) add "stopped" ;; esac
+    [ "$(state)" = on ] || add "begun $1" ;;
+  stop) [ "$(state)" = off ] || add "stopped"
     case "$(language)" in ko) echo "오늘 일기" ;; *) echo "Today's diary" ;; esac ;;
   unasked) isday "${1:-}"; rewrite -v d="$1" '$1 == d && $2 == "asked" { sub(/ asked/, " unasked") } { print }' ;;
   answered) isday "${1:-}"
@@ -39,8 +40,10 @@ case "$command" in
   tonight)
     hour="${1:-}" today="$(date +%F)"
     case "$hour" in [0-1][0-9]:[0-5][0-9] | 2[0-3]:[0-5][0-9]) ;; *) usage "the hour is written 21:00, not '$hour'" ;; esac
-    [ -n "$(last)" ] || none "the user has not asked for the evening question"
-    case "$(last)" in stopped*) none "it is stopped until the user asks for it again" ;; esac
+    case "$(state)" in
+      "") none "the user has not asked for the evening question" ;;
+      off) none "it is stopped until the user asks for it again" ;;
+    esac
     line="$(awk -v d="$today" '$1 == d { l = $0 } END { print l }' "$record")"
     case "$line" in
       "$today answered"*) none "today's has its reply" ;;
