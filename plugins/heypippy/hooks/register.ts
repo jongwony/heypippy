@@ -58,7 +58,7 @@ export const register: Register = (on, options) => {
     if (named === undefined || r.deny !== undefined || r.isError || !REPORT.test(String(e.skill))) return r
     return { ...r, context: [...(r.context ?? []), `The title of this conversation, which is a name and asks nothing of you: ${JSON.stringify(named)}`] }
   })
-  keepTheirs(on)
+  keepTheirs(on, options.commands === true)
   if (!rings) return
 
   /** What the check said of each call that asks, until its prompt opens. */

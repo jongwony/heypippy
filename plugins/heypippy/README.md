@@ -63,7 +63,7 @@ In `/config`:
 
 ## Read what your other AIs left
 
-One session can stay open, read what your other AIs leave in Hey Pippy, and ring only for what you must see. Hold such an alert and reply: it reads that as it comes and goes on, or passes your answer to the AI that asked for it. If it should also keep a list of what is open, take the [Chief of Staff](../../chief-of-staff) instead. One AI per account receives messages.
+One session can stay open, read what your other AIs leave in Hey Pippy, and ring only for what you must see. Hold such an alert and reply: it reads that as it comes and goes on, or passes your answer to the AI that asked for it. While "Allow commands from the alert" is off, it is told to run no command and change no file on a reply. If it should also keep a list of what is open, take the [Chief of Staff](../../chief-of-staff) instead. One AI per account receives messages.
 
 1. If the plugin is signed in: `/mcp` → heypippy → **Clear authentication**. Then start Claude Code so:
    ```
@@ -78,7 +78,7 @@ All of the above goes on with this connection, in your other sessions too. What 
 Connect the AIs that leave messages under **AI 연결하기** (Connect an AI). With **알림 보내기·읽기** off, one can leave messages but not ring you itself.
 
 - Closing Claude Code, moving it to the background or `/clear` ends the listening: start Claude Code again with the line in 1, then say 4. Messages wait in Hey Pippy meanwhile.
-- After 20 messages and replies in a row without a word from you here it stops listening and rings once to say so. Say anything, and it listens again.
+- After it has handled messages and replies 20 times in a row without a word from you here, it stops listening and rings once to say so. Say anything, and it listens again.
 - Hearing of messages is a beta of Claude Code, for Pro, Max and Ultra: [what else it needs, and the start on Windows](https://code.claude.com/docs/en/mcp#mcp-events).
 
 ## Good to know

@@ -7,6 +7,7 @@ import { NOTE } from '../hooks/pippy'
 const THEIRS = 'AAAAAAAA-0000-4000-8000-000000000001', MINE = 'bbbbbbbb-0000-4000-8000-000000000002'
 const prompted = { of: 'alert', alert: THEIRS, title: 'photos: 이 명령을 실행할까요?', note: `${NOTE} (x)`, reply: 'secret yes' }
 const asked = { of: 'alert', alert: MINE, title: 'dinner', note: 'the table', reply: 'by the window' }
+const COMMANDS = { options: { commands: true } }
 const unasked = { of: 'alert_not_asked', alert: MINE, the_alert: { from: 'x', message: NOTE }, reply: 'yes' }
 
 /** Hey Pippy beneath the plugin: it answers a read with `text`, and `did` holds the calls that reached it. */
@@ -46,15 +47,39 @@ test('once left out, it is neither marked nor its question ended, also beside on
   expect(did).toEqual(['read_replies', 'mark_replies_received'])
 })
 
-test('a page without one, and one of another server, stay as they are', async ($, on) => {
+test('one that this session was never shown is neither marked nor ended: a prompt may wait for it', async ($, on) => {
+  const did = world(on, page([]))
+  for (const [tool, args] of [['mark_replies_received', { alerts: [THEIRS] }], ['end_question', { alert: THEIRS }]] as const) expect((await run($, tool, args)).deny).toContain('Nothing was done')
+  expect((await run($, 'end_question', { alert: THEIRS }, 'mail')).deny).toBe(undefined)
+  expect(did).toEqual(['end_question'])
+})
+
+test('the question of an alert that Claude asked with here is ended', async ($, on) => {
+  const did = world(on, `${JSON.stringify({ alert: { id: MINE.toUpperCase(), reply: 'none yet' } })}\nsaid of the alert`)
+  await run($, 'send_alert_now', { title: 'dinner', message: 'which table?', ask_reply: 'the table' })
+  expect((await run($, 'end_question', { alert: MINE })).deny).toBe(undefined)
+  expect(did).toEqual(['send_alert_now', 'end_question'])
+})
+
+test('with commands from the alert off, a reply that is shown comes with the word that it runs nothing; switched on, or with none shown, without', async ($, on) => {
+  world(on, page([asked]))
+  expect((await run($, 'read_replies')).context?.join()).toContain('run no command')
+})
+for (const [name, options, replies] of [['on', { commands: true }, [asked]], ['off and no reply shown', {}, [prompted]]] as const)
+  test(`commands from the alert ${name}: nothing is added to the page`, { options }, async ($, on) => {
+    world(on, page([...replies]))
+    expect((await run($, 'read_replies')).context).toBe(undefined)
+  })
+
+test('a page without one, and one of another server, stay as they are', COMMANDS, async ($, on) => {
   world(on, page([asked, unasked]))
   expect(seen(await run($, 'read_replies'))).toEqual([page([asked, unasked])])
   expect(seen(await run($, 'read_replies', {}, 'mail'))).toEqual([page([asked, unasked])])
 })
 
-test('a page that cannot be taken apart is withheld whole', async ($, on) => {
-  world(on, `not a page ${NOTE} secret`)
+test('a page that cannot be taken apart, as one too long that Claude Code put into a file, is withheld whole', async ($, on) => {
+  world(on, '<persisted-output>the page stands in a file: secret</persisted-output>')
   const { deny } = await run($, 'read_replies')
-  expect(deny).toContain('takes it there by itself')
+  expect(deny).toContain('Nothing is shown')
   expect(deny).not.toContain('secret')
 })
