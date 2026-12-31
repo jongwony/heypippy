@@ -11,4 +11,5 @@ The plugins with which people's own AIs use Hey Pippy (삐삐 in Korean), the iP
 - `scripts/check.sh` runs before a merge. A script that starts Claude Code gives it a home folder of its own: Claude in Chrome writes into the folder of every browser in the home it finds.
 - `pictures/` holds what the pages here show, and a plugin holds its own icon. They are made elsewhere: their originals are not here. The pigeon and the app's icon are not drawn anew, recoloured or covered.
 - `docs/` holds what people read about the app, each page in English and in Korean (`<name>.md`, `<name>.ko.md`). A line of `docs/features.md` ends in an id in a comment, the same in both languages: keep it with its line.
+- A change comes by a pull request. Its commits and its merge carry the address that GitHub gives an account for private use (`…@users.noreply.github.com`): it is the clone's `user.email`, and the merge is made in the clone (`git merge --no-ff`) and pushed, for GitHub's button can write the account's own address.
 - The reasoning of a change goes in its commit message. Neither a commit nor a pull request names a private repository, an internal issue or a session.
