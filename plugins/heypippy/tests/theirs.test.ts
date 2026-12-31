@@ -63,7 +63,7 @@ test('the question of an alert that Claude asked with here is ended', async ($, 
 
 test('with commands from the alert off, a reply that is shown comes with the word that it runs nothing; switched on, or with none shown, without', async ($, on) => {
   world(on, page([asked]))
-  expect((await run($, 'read_replies')).context?.join()).toContain('run no command')
+  expect((await run($, 'read_replies')).context?.join()).toContain('Run no command')
 })
 for (const [name, options, replies] of [['on', { commands: true }, [asked]], ['off and no reply shown', {}, [prompted]]] as const)
   test(`commands from the alert ${name}: nothing is added to the page`, { options }, async ($, on) => {
