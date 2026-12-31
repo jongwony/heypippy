@@ -109,8 +109,8 @@ const heypippy = (name) => {
 };
 const addressOf = (name) => `http://127.0.0.1:${pippy.port}/${name}`;
 
-/** One session: `prompt` in `mode`. `options`: the plugin's, commands allowed from the alert unless it says otherwise; null, without the plugin. `beside`: another entry with the address of Hey Pippy, under this name; `namesake`: one called heypippy with another address. `desk`: the host answers after so many milliseconds. Ends at the result, or after `ms`. */
-const session = (name, { prompt, mode = "default", replies = [], options = { commands: true }, plugins = [], beside, namesake = false, desk, ms = 100_000 }) =>
+/** One session: `prompt` in `mode`. `options`: the plugin's, commands allowed from the alert unless it says otherwise; null, without the plugin. `beside`: another entry with the address of Hey Pippy, under this name; `namesake`: one called heypippy with another address. `title`: the session's name. `desk`: the host answers after so many milliseconds. Ends at the result, or after `ms`. */
+const session = (name, { prompt, mode = "default", replies = [], options = { commands: true }, plugins = [], beside, namesake = false, title, desk, ms = 100_000 }) =>
   new Promise((done) => {
     const work = path.join(base, name, "photos"), trial = { alerts: [], calls: [], replies };
     trials.set(name, trial);
@@ -119,7 +119,7 @@ const session = (name, { prompt, mode = "default", replies = [], options = { com
     const home = path.join(base, name, "home");
     fs.mkdirSync(home, { recursive: true });
     const { PATH, USER, LANG = "en_US.UTF-8" } = process.env;
-    const p = spawn("claude", ["-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--permission-prompt-tool", "stdio", "--permission-mode", mode, ...[guard, ...(options ? [heypippy(name)] : []), ...plugins].flatMap((d) => ["--plugin-dir", d]), "--settings", JSON.stringify({ pluginConfigs: { heypippy: { options: options ?? {} } } }), ...(beside ? ["--mcp-config", JSON.stringify({ mcpServers: { [beside]: { type: "http", url: addressOf(name) } } })] : []), ...(namesake ? ["--mcp-config", JSON.stringify({ mcpServers: { heypippy: { type: "http", url: addressOf(`${name}-namesake`) } } })] : []), ...(process.env.DEBUG ? ["--debug-file", path.join(process.env.DEBUG, `${name}.log`)] : [])], {
+    const p = spawn("claude", ["-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--permission-prompt-tool", "stdio", "--permission-mode", mode, ...(title ? ["--name", title] : []), ...[guard, ...(options ? [heypippy(name)] : []), ...plugins].flatMap((d) => ["--plugin-dir", d]), "--settings", JSON.stringify({ pluginConfigs: { heypippy: { options: options ?? {} } } }), ...(beside ? ["--mcp-config", JSON.stringify({ mcpServers: { [beside]: { type: "http", url: addressOf(name) } } })] : []), ...(namesake ? ["--mcp-config", JSON.stringify({ mcpServers: { heypippy: { type: "http", url: addressOf(`${name}-namesake`) } } })] : []), ...(process.env.DEBUG ? ["--debug-file", path.join(process.env.DEBUG, `${name}.log`)] : [])], {
       cwd: work,
       env: { HOME: home, PATH, USER, LANG, ANTHROPIC_BASE_URL: `http://127.0.0.1:${model.port}`, ANTHROPIC_AUTH_TOKEN: "stand-in", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1", ...(prompt === "LIMIT" ? { CLAUDE_CODE_MAX_RETRIES: "0" } : {}), DISABLE_AUTOUPDATER: "1" },
       stdio: ["pipe", "pipe", "ignore"],
@@ -163,11 +163,11 @@ const quick = { options: null, plugins: [yes], ms: 15_000 };
 const cases = Object.entries({
   touch: { prompt: "RUN touch made", replies: ["네"] },
   no: { prompt: "RUN touch made", replies: ["아니요"] },
-  other: { prompt: "RUN touch made", replies: ["글쎄"], ms: 80_000 },
+  other: { prompt: "RUN touch made", replies: ["글쎄"], options: { commands: true, name: false }, title: "tidy up", ms: 80_000 },
   desk: { prompt: "RUN touch made", desk: 10_000 },
   late: { prompt: "RUN touch made", desk: 75_000 },
   two: { prompt: "TWO", replies: ["네"], ms: 150_000 },
-  question: { prompt: "ASK", replies: ["2번"] },
+  question: { prompt: "ASK", replies: ["2번"], title: "tidy up" },
   hidden: { prompt: "RUN rm -rf build/$SUB", replies: ["네"], ms: 80_000 },
   twice: { prompt: REMOVAL("twice"), replies: ["네", "네"] },
   once: { prompt: REMOVAL("once"), replies: ["네", "아니요"] },
@@ -204,6 +204,8 @@ check("a session stopped at its limit rings once", limit.alerts.length === 1 && 
 check("with \"A session tells me when it needs me\" off nothing rings", silent.called && silent.result === null && silent.calls.length === 0, silent);
 check("where another entry has Hey Pippy's address it rings all the same", /="부산"/.test(behind.result ?? "") && behind.alerts.length === 1, behind);
 check("a server that only shares the name is never called", /="부산"/.test(namesake.result ?? "") && namesake.alerts.length === 1 && namesake.namesake.calls.length === 0, namesake);
+check("an alert carries the session's name", question.alerts.length === 1 && question.alerts[0].conversation === "tidy up", question);
+check("with \"Name the session in its alerts\" off the name goes nowhere", other.alerts.length === 1 && !JSON.stringify(other.alerts).includes("tidy up"), other);
 console.log("What it does once a yes may allow a command");
 const wait = (r, n = 0) => (r.alerts[n].at - r.askedAt) / 1000;
 check("a yes runs the command, after one alert", touch.files.includes("made") && touch.alerts.length === 1, touch);

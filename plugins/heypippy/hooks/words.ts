@@ -4,8 +4,8 @@ import { FITS } from './prompt'
 import type { Asked, Question, Why } from './prompt'
 
 export type Alert = { title: string; message: string; link?: string; importance?: number }
-/** `where`: the project's folder. `inside`: the folder the call runs in, where it is another one. `session`: what tells this session from others of that folder, and when its prompt began to wait. */
-export type Place = { where: string; inside?: string; session: string }
+/** `where`: the project's folder. `inside`: the folder the call runs in, where it is another one. `session`: what tells this session from others of that folder, and when its prompt began to wait. `conversation`: the session's title, where it has one. */
+export type Place = { where: string; inside?: string; session: string; conversation?: string }
 
 const WORDS = {
   한국어: {
@@ -117,6 +117,7 @@ export const speaking = (language: Language, place: Place) => {
   }
   return {
     background: w.background(place.where),
+    conversation: place.conversation,
     unreached: w.unreached,
     /**
      * The alerts that ask, in their order, each one whole where it is held open: with what any other word does where

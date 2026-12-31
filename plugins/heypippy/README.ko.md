@@ -58,6 +58,7 @@ Claude Code에 일을 맡기고 자리를 비웁니다. 내가 필요해지면 �
 | Allow commands from the alert | 꺼짐 | 위에 적은 것입니다 |
 | Ring for finished work too | 꺼짐 | 알려 달라고 하지 않은 일도 끝나면 울립니다 |
 | Another AI reads my messages | 꺼짐 | 보고가 그 AI에게 가고, 울릴지는 그 AI가 정합니다. [CEO 스태프](../../chief-of-staff/README.ko.md)를 쓸 때 켭니다 |
+| Name the session in its alerts | 켜짐 | 어느 세션에서 온 알림인지 앱에 보입니다. 끄면 세션 이름을 보내지 않습니다 |
 | Language of the alerts | 한국어 | Claude Code가 직접 보내는 알림의 말입니다. 답장은 한국어로도 영어로도 됩니다 |
 
 ## 다른 AI가 남긴 메시지 읽기

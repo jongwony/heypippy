@@ -99,6 +99,7 @@ export async function placed($: EngineInterface, cwd: string, named: string | un
   const session = named ?? (await $.session.id()).slice(0, 4)
   return {
     where: clean(tree ? `${last(tree[1]!)} (${tree[2]})` : last(root)),
+    conversation: named,
     ...(cwd === root ? {} : { inside: clean(cwd.startsWith(`${root}/`) ? cwd.slice(root.length + 1) : cwd) }),
     session: `${clean([...session].slice(0, 30).join(''))} · ${[time.getHours(), time.getMinutes()].map((n) => String(n).padStart(2, '0')).join(':')}`,
   }

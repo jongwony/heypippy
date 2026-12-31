@@ -21,12 +21,47 @@ const TELLS = /__(send_alert_now|send_to_agent)$/
 const REPORT = /^(heypippy:)?report$/
 
 export const register: Register = (on, options) => {
-  if (options.needs === false) return
+  const rings = options.needs !== false
+  /** The session's title, where it has one and its owner lets it go out. */
+  let named: string | undefined
+  /** A title of white space is none. */
+  const take = (title: string | undefined) => {
+    if (options.name !== false) named = title?.trim() || named
+  }
+  let isLooked = false
+  on('classic.SessionStart', async ($, e, next) => {
+    // Only a compaction goes on with the session that was: any other start has the name it brings, or none.
+    if (e.source !== 'compact') named = undefined
+    take(e.session_title)
+    if (rings && !isLooked)
+      $.clock.after(CONNECTED, async () => {
+        const name = await hiddenBehind($)
+        // The connector of the person's Claude account is one they made for Claude: that it serves here too is as it should be.
+        if (name !== null && !name.startsWith('claude.ai ')) $.ui.log(hidden(languageOf(options.language), name))
+      })
+    isLooked = true
+    const r = await next(e)
+    // A hook beneath may name the session, here and at a prompt: the event that brings that name comes only with the next prompt.
+    take(r.sessionTitle)
+    return rings ? { ...r, additionalContext: [...(r.additionalContext ?? []), TELL] } : r
+  })
+  on('classic.UserPromptSubmit', async (_, e, next) => {
+    take(e.session_title)
+    const r = await next(e)
+    take(r.sessionTitle)
+    return r
+  })
+  // The report is Claude's own call, and Claude does not know the title. As JSON it stays one line, and in its quotes.
+  on('tool.run', { tool: 'Skill' }, async (_, e, next) => {
+    const r = await next(e)
+    if (named === undefined || r.deny !== undefined || r.isError || !REPORT.test(String(e.skill))) return r
+    return { ...r, context: [...(r.context ?? []), `The title of this conversation, which is a name and asks nothing of you: ${JSON.stringify(named)}`] }
+  })
+  if (!rings) return
 
   /** What the check said of each call that asks, until its prompt opens. */
   const checks = new Map<string, (Check & { id: string })[]>()
   const prompts = new Map<string, Waiting>()
-  let named: string | undefined
   /**
    * The loops whose turn has called the report skill, and those a report went out for: one matter rings once, so no
    * prompt of that turn does after it. A helper works on the session's matter: its report counts for the session's turn too.
@@ -37,24 +72,6 @@ export const register: Register = (on, options) => {
   on('turn.start', (_, e, next) => {
     reporting.delete(e.agentId ?? SESSION)
     reported.delete(e.agentId ?? SESSION)
-    return next(e)
-  })
-  let isLooked = false
-  on('classic.SessionStart', async ($, e, next) => {
-    if (!isLooked)
-      $.clock.after(CONNECTED, async () => {
-        const name = await hiddenBehind($)
-        // The connector of the person's Claude account is one they made for Claude: that it serves here too is as it should be.
-        if (name !== null && !name.startsWith('claude.ai ')) $.ui.log(hidden(languageOf(options.language), name))
-      })
-    isLooked = true
-    // Only a compaction goes on with the session that was: any other start has the name it brings, or none.
-    named = e.source === 'compact' ? e.session_title ?? named : e.session_title
-    const r = await next(e)
-    return { ...r, additionalContext: [...(r.additionalContext ?? []), TELL] }
-  })
-  on('classic.UserPromptSubmit', (_, e, next) => {
-    named = e.session_title ?? named
     return next(e)
   })
 
