@@ -42,5 +42,6 @@ Plain text in the user's language, a line each, and a line only where it has som
 - `title`: the matter, then its state, as in line 1.
 - `message`: line 2 in one or two short sentences, with the deadline where there is one.
 - `link`: the address of line 5. `background` and `importance` as the tool describes them.
+- `conversation`: the title of this conversation, exactly as a note with the call of this skill gave it. It gave none: leave it out.
 
 Both can show on a locked screen: no password, key or code, and nothing private of other people. An address that only a program's output, a file or another page shows is left out, and so is one that asks for a password; never make one up.

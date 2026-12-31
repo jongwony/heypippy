@@ -58,6 +58,7 @@ In `/config`:
 | Allow commands from the alert | off | As above |
 | Ring for finished work too | off | Also when you did not ask to be told |
 | Another AI reads my messages | off | Reports go to that AI, and it decides what rings. For one such as the [Chief of Staff](../../chief-of-staff) |
+| Name the session in its alerts | on | The app shows which session an alert comes from. Off, the name is not sent |
 | Language of the alerts | 한국어 | For what Claude Code itself sends. You can reply in Korean or English |
 
 ## Read what your other AIs left

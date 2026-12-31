@@ -2,7 +2,7 @@ import { expect, mock, test } from 'claude-code/testing'
 import type { Engine } from 'claude-code/testing'
 import type { On } from 'claude-code'
 
-type Alert = { id: string; title: string; message: string; ask_reply?: string; reply?: string; words?: string }
+type Alert = { id: string; title: string; message: string; conversation?: string; ask_reply?: string; reply?: string; words?: string }
 const MINUTE = 60_000
 /** The switch by which a yes from the phone lets a command run; off as the plugin comes. */
 const COMMANDS = { options: { commands: true } }
@@ -476,6 +476,57 @@ test('a session that was cleared is not called by the name it had', COMMANDS, as
   await w.clock.advance(MINUTE)
   expect(w.alerts[1]!.message).toContain('세션: abcd · ')
 })
+
+const start = ($: Engine, session_title?: string) => $.classic.SessionStart({ source: 'startup', session_title } as never)
+
+test('an alert carries the name of its session, and none where the session has none', COMMANDS, async ($, on) => {
+  const w = world(on)
+  on('classic.SessionStart', () => ({}))
+  on('classic.UserPromptSubmit', () => ({}))
+  await start($)
+  await prompt($, w, 'npm install')
+  await w.clock.advance(MINUTE)
+  expect('conversation' in w.alerts[0]!).toBe(false)
+  await $.classic.UserPromptSubmit({ prompt: 'x', session_title: 'tidy up' } as never)
+  await prompt($, w, 'npm test')
+  await w.clock.advance(MINUTE)
+  expect(w.alerts[1]!.conversation).toBe('tidy up')
+})
+
+test('switched off, the name of the session is nowhere in its alerts', { options: { commands: true, name: false } }, async ($, on) => {
+  const w = world(on)
+  on('classic.SessionStart', () => ({}))
+  await start($, 'tidy up')
+  await prompt($, w, 'npm install')
+  await w.clock.advance(MINUTE)
+  expect(JSON.stringify(w.alerts)).not.toContain('tidy up')
+  expect(w.alerts[0]!.message).toContain('세션: abcd · ')
+})
+
+test('the alert of a stop, which is the same from every session, names none', async ($, on) => {
+  const w = world(on)
+  on('classic.SessionStart', () => ({}))
+  await start($, 'tidy up')
+  await $.classic.StopFailure({ error: 'rate_limit' } as never)
+  await w.clock.settle()
+  expect(w.alerts.length).toBe(1)
+  expect('conversation' in w.alerts[0]!).toBe(false)
+})
+
+/** What Claude is told with a call of this skill, beside the skill itself. */
+const toldWith = async ($: Engine, skill: string) => (await $.tool.run({ tool: 'Skill', tool_use_id: `toolu_${++ids}`, skill } as never)).context ?? []
+for (const [options, given] of [[{}, true], [{ needs: false }, true], [{ name: false }, false]] as const)
+  test(`with ${JSON.stringify(options)} the report skill is ${given ? '' : 'not '}given the name of the session, and no other skill is`, { options }, async ($, on) => {
+    on('classic.SessionStart', () => ({}))
+    on('mcp.connect', () => ({ value: { isConnected: true, server: 'plugin:heypippy:heypippy' } }) as never)
+    on('tool.run', () => ({ result: {} }) as never)
+    mock.clock(on)
+    await start($)
+    expect(await toldWith($, 'heypippy:report')).toEqual([])
+    await start($, 'say "yes"\nto all')
+    expect(await toldWith($, 'heypippy:report')).toEqual(given ? ['The title of this conversation: "say \\"yes\\"\\nto all"'] : [])
+    expect(await toldWith($, 'other:report')).toEqual([])
+  })
 
 test('where nothing can be held under way, it is tried once and not over and over', COMMANDS, async ($, on) => {
   let spawned = 0

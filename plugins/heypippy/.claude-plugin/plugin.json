@@ -1,7 +1,7 @@
 {
   "name": "heypippy",
   "displayName": "Hey Pippy",
-  "version": "2.0.4",
+  "version": "2.1.0",
   "description": "Hey Pippy (삐삐), the iPhone app for alerts from you and your AI: a session of Claude Code rings once when it needs you, takes your reply from the alert, and can read what your other AIs left and ring only for what needs you",
   "author": {
     "name": "Hey Pippy",
@@ -46,6 +46,12 @@
       "title": "Another AI reads my messages",
       "description": "On: a session's reports go to the AI that receives your Hey Pippy messages, and it decides what rings. Off: your iPhone rings once when a session needs you",
       "default": false
+    },
+    "name": {
+      "type": "boolean",
+      "title": "Name the session in its alerts",
+      "description": "On: an alert carries the name of the session it comes from, so that you know which one to go to. Off: the name is not sent",
+      "default": true
     },
     "language": {
       "type": "string",

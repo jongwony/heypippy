@@ -53,8 +53,8 @@ export async function isOurs($: EngineInterface, tool: string): Promise<boolean>
 }
 
 type Shown = { id?: string; reply?: string }
-/** What goes with each alert, and what the session says where one could not go out. */
-export type Saying = { background: string; unreached: (why: string | null) => string }
+/** What goes with each alert, and what the session says where one could not go out. `conversation`: the session's title. */
+export type Saying = { background: string; conversation?: string; unreached: (why: string | null) => string }
 
 let isSaid = false
 /** Said in the session once, until an alert goes out again: else a plugin that cannot ring looks like one with nothing to say. */
@@ -73,7 +73,8 @@ async function say($: EngineInterface, saying: Saying, text: string) {
  * without an answer is made once more.
  */
 export async function ring($: EngineInterface, alert: Alert, saying: Saying, note?: string): Promise<string | 'no replies' | null> {
-  const args = { ...alert, background: saying.background, ...(note === undefined ? {} : { ask_reply: note }) }
+  const { background, conversation } = saying
+  const args = { ...alert, background, ...(conversation === undefined ? {} : { conversation }), ...(note === undefined ? {} : { ask_reply: note }) }
   let r = await call($, 'send_alert_now', args)
   if (r.isError && /^(no answer|Not confirmed)/.test(r.text)) r = await call($, 'send_alert_now', args)
   if (r.isError && /^Nothing was set by this call: reading the user's replies/.test(r.text)) return 'no replies'
