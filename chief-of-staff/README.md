@@ -6,7 +6,7 @@
 
 Your AIs report to one Claude Code on your Mac. It keeps the list of what is open and rings your iPhone once for what only you can decide. Hold the alert, reply, done.
 
-**What holds it back is not a request but a lock.** At first it has no tool for commands, the web or mail, and every file outside its own folder is refused. If a message deceives it, the worst is a wrong ring, a missed one, a wrong line in its list or, where Hey Pippy lets it answer messages, a wrong answer to the AI that left one.
+**What holds it back is not a request but a lock.** At first it has no tool for commands, the web or mail, and every file outside its own folder is refused. If a message deceives it, the worst is a wrong ring, a missed one, a wrong line in its list or a wrong answer to the AI that left a message.
 
 ## Start it
 
@@ -64,7 +64,7 @@ If a tap opens nothing, run `./install.sh` again on the Mac.
 - If it no longer looks through the list or no longer hears new messages, one alert says so: it always keeps one two hours after its next look and moves it on only while it does both. That alert also rings if you take the chief of staff away. Cancel it in the app.
 - After it has handled messages 20 times in a row without a word from you, it stops hearing new ones and rings once. Tap, say anything, and it hears them again.
 - A look comes up to half an hour late, later still while it is busy or waits for your permission, and not at all while the Mac sleeps. Put in place, it keeps the Mac awake; a closed lid does not.
-- It tells the Claude chat or ChatGPT that asked what you decided only where Hey Pippy lets it answer messages; what it tells goes to the company that makes that AI and cannot be taken back. Where it cannot, it says so: you tell them, or open the address they left.
+- It tells the Claude chat or ChatGPT that asked what you decided only where that AI's connection may read your replies (**답장 읽기**, under **설정 → AI 연결**); for one that you allowed earlier, that switch may have to be turned off and on again, in version 0.4.0 or later of the app. What it tells goes to the company that makes that AI and cannot be taken back. Where it cannot, it says so: you tell them, or open the address they left.
 - If its sign-in to Hey Pippy ends, run `./install.sh remove`, then `./chief-of-staff.sh`, and go on from 2. To begin with an empty head, delete `state` as well; `desk` stays.
 - One AI per account receives messages. Do not run a second one beside it.
 - `install.sh` has not been tried on a real Mac yet, so nobody has seen macOS start it again. Run `./test.sh` after you change a script.
