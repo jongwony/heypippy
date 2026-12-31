@@ -11,6 +11,8 @@ const REFUSED = 'Nothing was done: one of these alerts asks for a prompt that wa
 export function keepTheirs(on: On) {
   const theirs = new Set<string>()
   on('tool.run', { tool: /^mcp__.*__(read_replies|mark_replies_received|end_question)$/ }, async ($, e, next) => {
+    // A plugin's own call, this one's for a prompt among them, passes: only what Claude reads and marks is held back.
+    if (next.origin.pluginId !== undefined) return next(e)
     const { alert, alerts } = e as { alert?: unknown; alerts?: unknown }
     if ([alert, ...(Array.isArray(alerts) ? alerts : [])].some((id) => theirs.has(String(id).toLowerCase()))) return { deny: REFUSED }
     const r = await next(e)
