@@ -1,7 +1,7 @@
 {
   "name": "heypippy-diary",
   "displayName": "Hey Pippy Diary",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "Asks about your day, or reads what you choose, writes a short diary of it into a file of yours, and suggests in Hey Pippy (삐삐) at most two moments of it worth keeping",
   "author": {
     "name": "Hey Pippy",
@@ -26,20 +26,20 @@
   "userConfig": {
     "folder": {
       "type": "directory",
-      "title": "Diary folder",
-      "description": "Where your diary lies, one file a day",
+      "title": "일기 폴더 (Diary folder)",
+      "description": "일기를 두는 폴더입니다. 하루에 파일 하나씩 씁니다. / Where your diary lies, one file a day",
       "default": "~/diary"
     },
     "sources": {
       "type": "string",
-      "title": "What may be read",
-      "description": "In your own words, what Claude may read for your diary and your moments, such as: my notes in ~/notes, my Bee, my calendar",
+      "title": "읽어도 되는 것 (What may be read)",
+      "description": "일기와 순간을 위해 Claude가 읽어도 되는 것을 내 말로 적습니다. 예: ~/notes의 메모, 내 Bee, 내 캘린더. / In your own words, what Claude may read for your diary and your moments, such as: my notes in ~/notes, my Bee, my calendar",
       "default": "only what I name each time"
     },
     "moments": {
       "type": "string",
-      "title": "What a moment is to you",
-      "description": "In your own words, with whom and of what kind, such as: only what I did with my family",
+      "title": "나에게 순간이란 (What a moment is to you)",
+      "description": "누구와 보낸 어떤 순간을 남기고 싶은지 내 말로 적습니다. 예: 가족과 함께 보낸 것만. / In your own words, with whom and of what kind, such as: only what I did with my family",
       "default": "anything out of the everyday, with anybody"
     }
   }

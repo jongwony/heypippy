@@ -25,38 +25,38 @@
   "userConfig": {
     "needs": {
       "type": "boolean",
-      "title": "A session tells me when it needs me",
-      "description": "On: Hey Pippy rings once when a session waits for your answer, cannot go on without you, or was stopped by a limit or an error. Off: nothing here rings by itself",
+      "title": "내가 필요하면 세션이 알리기 (A session tells me when it needs me)",
+      "description": "켜면 세션이 내 답을 기다리거나, 나 없이 이어 갈 수 없거나, 한도나 오류로 멈췄을 때 삐삐가 한 번 울립니다. 끄면 여기서 저절로 울리는 것이 없습니다. / On: Hey Pippy rings once when a session waits for your answer, cannot go on without you, or was stopped by a limit or an error. Off: nothing here rings by itself",
       "default": true
     },
     "commands": {
       "type": "boolean",
-      "title": "Allow commands from the alert",
-      "description": "On: the alert shows the command or the tool that waits for your permission, and a \"yes\" from your unlocked phone lets it run this once on this computer. Off: the alert leads to the session, where you allow it. A question is answered from the alert either way",
+      "title": "알림에서 명령 허락하기 (Allow commands from the alert)",
+      "description": "켜면 허락을 기다리는 명령이나 도구가 알림에 보입니다. 잠금 화면에도 나옵니다. 잠금을 푼 내 휴대폰에서 \"네\"라고 답장하면 이 컴퓨터에서 이번 한 번만 실행합니다. 끄면 알림이 세션으로 안내하고, 허락은 세션에서 합니다. 질문에는 어느 쪽이든 알림에서 답할 수 있습니다. / On: the alert shows the command or the tool that waits for your permission, on the lock screen too, and a \"yes\" from your unlocked phone lets it run this once on this computer. Off: the alert leads to the session, where you allow it. A question is answered from the alert either way",
       "default": false
     },
     "done": {
       "type": "boolean",
-      "title": "Ring for finished work too",
-      "description": "Where no other AI reads your messages: on, work that is done rings once as well. Off, it rings only when you asked to be told",
+      "title": "일이 끝나도 울리기 (Ring for finished work too)",
+      "description": "내 메시지를 읽는 다른 AI가 없을 때, 켜면 일이 끝나도 한 번 울립니다. 끄면 알려 달라고 했을 때만 울립니다. / Where no other AI reads your messages: on, work that is done rings once as well. Off, it rings only when you asked to be told",
       "default": false
     },
     "receiver": {
       "type": "boolean",
-      "title": "Another AI reads my messages",
-      "description": "On: a session's reports go to the AI that receives your Hey Pippy messages, and it decides what rings. Off: your iPhone rings once when a session needs you",
+      "title": "다른 AI가 내 메시지를 읽음 (Another AI reads my messages)",
+      "description": "켜면 세션의 보고가 내 삐삐 메시지를 받는 AI에게 가고, 울릴지는 그 AI가 정합니다. 끄면 세션이 나를 필요로 할 때 iPhone이 한 번 울립니다. / On: a session's reports go to the AI that receives your Hey Pippy messages, and it decides what rings. Off: your iPhone rings once when a session needs you",
       "default": false
     },
     "name": {
       "type": "boolean",
-      "title": "Name the session in its alerts",
-      "description": "On: an alert carries the name of the session it comes from, so that you know which one to go to. Off: the name is not sent",
+      "title": "알림에 세션 이름 담기 (Name the session in its alerts)",
+      "description": "켜면 어느 세션에서 온 알림인지 알 수 있게 세션의 이름을 함께 보냅니다. 끄면 이름을 보내지 않습니다. / On: an alert carries the name of the session it comes from, so that you know which one to go to. Off: the name is not sent",
       "default": true
     },
     "language": {
       "type": "string",
-      "title": "Language of the alerts",
-      "description": "The language of the alerts that Claude Code itself sends. A reply counts in either",
+      "title": "알림의 언어 (Language of the alerts)",
+      "description": "Claude Code가 직접 보내는 알림의 언어입니다. 답장은 한국어로도 영어로도 됩니다. / The language of the alerts that Claude Code itself sends. A reply counts in either",
       "options": [
         "한국어",
         "English"
