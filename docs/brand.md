@@ -15,7 +15,7 @@
 
 <img src="../pictures/pippy.webp" width="160" alt="Pippy, a pigeon with a letter bag, waving one wing.">
 
-Pippy is a pigeon with a letter bag, who brings each letter once, at its minute, and does not open it.
+Pippy is a pigeon with a letter bag, who brings each letter once, at its minute. An AI you put in charge, such as the [Chief of Staff](../chief-of-staff/README.md), can first read and sort the messages your other AIs leave.
 
 - Use the picture as it is. Do not draw it anew, change its colours, or lay anything over it.
 - Do not let an AI draw another Pippy.
