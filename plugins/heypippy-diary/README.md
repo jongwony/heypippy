@@ -30,6 +30,37 @@ The diary needs none of this. For the moments, connect Hey Pippy once. Connected
 - The moments wait there for a day. You keep or pass each; one you leave alone goes by itself. To keep one, the app needs your calendar.
 - It needs version 0.3.0 of the app or later. Tried with this plugin so far, in the simulator: a moment came up on the first screen and was passed. Keeping one, and an iPhone, have not been tried with it yet.
 
+## Be asked in the evening
+
+Hey Pippy asks once, at 9 pm: "How was your day?" You type a line into the notification, and the next morning it is a diary entry.
+
+1. Connect Hey Pippy as above, and leave "It reads the replies you write on alerts" on in the browser. Connected already? In **설정 → AI 연결** (Settings → AI connections), tap the connection and see that **알림 보내기·읽기** (send and read alerts) and **답장 읽기** (read replies) are on.
+2. Say to Claude Code:
+   ```
+   Add "Skill(heypippy-diary:evening-diary)" to permissions.allow in my user settings.
+   ```
+3. Start Claude Code again, and say:
+   ```
+   Ask me about my day every evening.
+   ```
+   This evening's question is set at once.
+4. From then on, say this to Claude Code once a day, in your diary folder, best in the morning:
+   ```
+   Run the evening diary.
+   ```
+   It writes the entry from your reply and sets the question of that evening.
+
+**To have it done by itself**, make a daily task in the Claude desktop app: 07:00, your diary folder, "Accept edits" as its permission mode, and that sentence as its prompt. Press **Run now** once and stay with it. For whatever it asks permission, choose "always allow": a later run that has to ask waits there until you answer. Nobody has tried it with this plugin yet, so see that the entry of the first morning is there.
+
+- **No reply, no entry**, and no second ring. After three evenings without a reply it stops by itself.
+- **To stop it, reply "stop".** It is read the next morning. A "stop" written after that morning's run still lets that evening's question ring once; so does a connection that may not change its alerts. Another hour: `/config`, "Evening question".
+- A reply that comes later is read the next morning, and goes into the day it tells of. A clock time in it can become a moment.
+- One task is enough: where you let it read your notes or your Bee for good, it looks there for yesterday's moments too. That has not been tried in such a task: the run you watch shows what it asks permission for.
+- A day on which it was not run by 9 pm has no question, and what you replied the evening before can be lost: Hey Pippy erases a reply a day after a session of yours first saw it. A task of the desktop app runs while the app is open and the computer is awake; a missed one is made up for at the next start.
+- A diary folder whose name holds `"`, `$`, a backtick or `\` is not for this: what the evening question keeps of its evenings would land in a folder of another name.
+- Your reply passes through Hey Pippy's server and is erased there once the entry is written.
+- To reply you need version 0.3.0 of the app. Tried so far in Claude Code, with a pretended server and invented evenings; not with an iPhone.
+
 ## From your notes, your Bee or your calendar, by itself
 
 Say once, in your own words, in `/config`:
