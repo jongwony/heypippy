@@ -1,7 +1,7 @@
 {
   "name": "heypippy",
   "displayName": "Hey Pippy",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Hey Pippy (삐삐), the iPhone app for alerts from you and your AI: a session of Claude Code rings once when it needs you, takes your reply from the alert, and can read what your other AIs left and ring only for what needs you",
   "author": {
     "name": "Hey Pippy",

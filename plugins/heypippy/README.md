@@ -63,7 +63,7 @@ In `/config`:
 
 ## Read what your other AIs left
 
-One session can stay open, read what your other AIs leave in Hey Pippy, and ring only for what you must see. If it should also keep a list of what is open, take the [Chief of Staff](../../chief-of-staff) instead. One AI per account receives messages.
+One session can stay open, read what your other AIs leave in Hey Pippy, and ring only for what you must see. Hold such an alert and reply: it reads that as it comes and goes on, or passes your answer to the AI that asked for it. If it should also keep a list of what is open, take the [Chief of Staff](../../chief-of-staff) instead. One AI per account receives messages.
 
 1. If the plugin is signed in: `/mcp` → heypippy → **Clear authentication**. Then start Claude Code so:
    ```
@@ -73,12 +73,12 @@ One session can stay open, read what your other AIs leave in Hey Pippy, and ring
 3. In the app: **설정 → AI 연결 → AI 연결하기 → Claude Code**, and turn on **다른 AI가 남긴 메시지도 읽기** (Read the messages other AIs leave, too). Up to version 0.4.0 the app has no such switch: there, under **설정 → AI 연결**, open the row whose name begins with **메시지 받는 AI** (The AI that receives messages), then **메시지 받는 AI 연결** (Connect the AI that receives) **→ Claude Code**. Where an AI or a key of your own program receives already, neither is offered: end that connection or delete that key first. Go on as in 3 above, with the alerts and your replies left on. If the plugin was signed in before, end that connection in **설정 → AI 연결**.
 4. Say `Subscribe to my Hey Pippy messages and handle each one by the skill.` and choose **Yes** when it asks.
 
-All of the above goes on with this connection, in your other sessions too. Only the reports they send over it ring at once instead of going to an AI.
+All of the above goes on with this connection, in your other sessions too. What you reply to a prompt of theirs goes to that prompt alone: this session is not shown it. Only the reports they send over it ring at once instead of going to an AI.
 
 Connect the AIs that leave messages under **AI 연결하기** (Connect an AI). With **알림 보내기·읽기** off, one can leave messages but not ring you itself.
 
 - Closing Claude Code, moving it to the background or `/clear` ends the listening: start Claude Code again with the line in 1, then say 4. Messages wait in Hey Pippy meanwhile.
-- After 20 messages in a row without a word from you it stops listening and rings once to say so. Say anything, and it listens again.
+- After 20 messages and replies in a row without a word from you here it stops listening and rings once to say so. Say anything, and it listens again.
 - Hearing of messages is a beta of Claude Code, for Pro, Max and Ultra: [what else it needs, and the start on Windows](https://code.claude.com/docs/en/mcp#mcp-events).
 
 ## Good to know
