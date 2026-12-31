@@ -1,0 +1,5 @@
+state/
+desk/
+# What Claude Code writes beside a plugin it loads from a folder.
+replies/.claude-plugin/types/
+replies/tsconfig.json

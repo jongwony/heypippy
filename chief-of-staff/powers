@@ -1,0 +1,10 @@
+# What your chief of staff may do beyond reading messages, ringing and keeping desk/. Take the # away to switch one on.
+#
+# ask: speak to your other Claude Code sessions on this computer, and hear them. The risk: a message that deceives it
+# can make it tell them something false, and those sessions may change your files. Off, nothing they send reaches it.
+#ask
+#
+# browser: use your own Chrome through Claude in Chrome, signed in as you are. A message from another AI can wake it, and
+# one that deceives it can have it read or do something on a page in your name. Off, it has no browser, also where your
+# other sessions have one.
+#browser

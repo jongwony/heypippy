@@ -1,0 +1,21 @@
+{
+  "description": "Waits beside Claude Code's own prompt: after a minute without an answer Hey Pippy rings once, and the person's reply goes to that one prompt. Rings when a limit or an error stopped the session, which cannot say so itself. And before a report, gives it the address of this conversation where that is known.",
+  "modules": [
+    "./register.ts"
+  ],
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/address.sh\"; exit 0",
+            "onFailure": "continue",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

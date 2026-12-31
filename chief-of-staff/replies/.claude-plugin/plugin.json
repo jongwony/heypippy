@@ -1,0 +1,6 @@
+{
+  "name": "replies",
+  "version": "1.1.0",
+  "description": "Wakes the chief of staff when the user has replied to an alert, and brings it the skill for messages",
+  "author": { "name": "Hey Pippy", "url": "https://heypippy.com" }
+}

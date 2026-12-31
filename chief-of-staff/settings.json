@@ -1,0 +1,43 @@
+{
+  "enableArtifact": false,
+  "disableClaudeAiConnectors": true,
+  "crossSessionInbound": "refuse",
+  "isolatePeerMachines": true,
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS": "1",
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "0"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__heypippy__(send_alert_now|schedule_alert)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./link.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./only-desk.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "McpEvents",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -e .tool_input.event >/dev/null && rm -f state/called; true"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+.claude/
+.DS_Store
+# What Claude Code writes beside a plugin that a session loads from its folder.
+plugins/*/.claude-plugin/types/
+plugins/*/tsconfig.json

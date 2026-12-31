@@ -1,0 +1,46 @@
+{
+  "name": "heypippy-diary",
+  "displayName": "Hey Pippy Diary",
+  "version": "1.2.3",
+  "description": "Asks about your day, or reads what you choose, writes a short diary of it into a file of yours, and suggests in Hey Pippy (삐삐) at most two moments of it worth keeping",
+  "author": {
+    "name": "Hey Pippy",
+    "url": "https://heypippy.com"
+  },
+  "homepage": "https://heypippy.com/en",
+  "repository": "https://github.com/jongwony/heypippy",
+  "license": "MIT",
+  "icon": "./icon.png",
+  "documentationUrl": "https://heypippy.com/en",
+  "supportUrl": "https://heypippy.com/en",
+  "privacyPolicyUrl": "https://heypippy.com/privacy/en",
+  "keywords": [
+    "diary",
+    "journal",
+    "calendar",
+    "moments"
+  ],
+  "dependencies": [
+    "heypippy"
+  ],
+  "userConfig": {
+    "folder": {
+      "type": "directory",
+      "title": "Diary folder",
+      "description": "Where your diary lies, one file a day",
+      "default": "~/diary"
+    },
+    "sources": {
+      "type": "string",
+      "title": "What may be read",
+      "description": "In your own words, what Claude may read for your diary and your moments, such as: my notes in ~/notes, my Bee, my calendar",
+      "default": "only what I name each time"
+    },
+    "moments": {
+      "type": "string",
+      "title": "What a moment is to you",
+      "description": "In your own words, with whom and of what kind, such as: only what I did with my family",
+      "default": "anything out of the everyday, with anybody"
+    }
+  }
+}

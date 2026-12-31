@@ -1,0 +1,9 @@
+# Runs a command in a terminal of its own, shows nothing, and ends with the command's code, or with 1 where a signal
+# ended it. It answers no question.
+log_user 0
+set timeout -1
+set stty_init "rows 50 cols 160"
+spawn -noecho {*}$argv
+expect eof
+set end [wait]
+exit [expr {[lindex $end 4] eq "CHILDKILLED" ? 1 : [lindex $end 3]}]

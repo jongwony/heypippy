@@ -1,0 +1,1 @@
+You started in the background, so the user does not see that Claude Code is asking. Between 2 and 3, ring once with send_alert_now, without a link: the title says that listening needs their permission, the message that their chief of staff has started again and hears new messages once they tap this and allow it.

@@ -1,0 +1,22 @@
+{
+  "name": "heypippy",
+  "description": "Plugins with which your AI uses Hey Pippy (삐삐), the iPhone app for alerts from you and your AI",
+  "owner": {
+    "name": "Hey Pippy",
+    "url": "https://heypippy.com"
+  },
+  "plugins": [
+    {
+      "name": "heypippy",
+      "source": "./plugins/heypippy",
+      "license": "MIT",
+      "description": "A Claude Code session rings your iPhone once when it needs you and takes your reply, and one session can read what your other AIs left (삐삐)"
+    },
+    {
+      "name": "heypippy-diary",
+      "source": "./plugins/heypippy-diary",
+      "license": "MIT",
+      "description": "Writes a short diary of your day into a file of yours and suggests in Hey Pippy (삐삐) what is worth keeping"
+    }
+  ]
+}
