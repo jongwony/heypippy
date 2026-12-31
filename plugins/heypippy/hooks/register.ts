@@ -24,12 +24,16 @@ export const register: Register = (on, options) => {
   const rings = options.needs !== false
   /** The session's title, where it has one and its owner lets it go out. */
   let named: string | undefined
+  /** A title of white space is none. */
+  const take = (title: string | undefined) => {
+    if (options.name !== false) named = title?.trim() || named
+  }
   let isLooked = false
   on('classic.SessionStart', async ($, e, next) => {
     // Only a compaction goes on with the session that was: any other start has the name it brings, or none.
-    if (options.name !== false) named = e.source === 'compact' ? e.session_title ?? named : e.session_title
-    if (!rings) return next(e)
-    if (!isLooked)
+    if (e.source !== 'compact') named = undefined
+    take(e.session_title)
+    if (rings && !isLooked)
       $.clock.after(CONNECTED, async () => {
         const name = await hiddenBehind($)
         // The connector of the person's Claude account is one they made for Claude: that it serves here too is as it should be.
@@ -37,17 +41,21 @@ export const register: Register = (on, options) => {
       })
     isLooked = true
     const r = await next(e)
-    return { ...r, additionalContext: [...(r.additionalContext ?? []), TELL] }
+    // A hook beneath may name the session, here and at a prompt: the event that brings that name comes only with the next prompt.
+    take(r.sessionTitle)
+    return rings ? { ...r, additionalContext: [...(r.additionalContext ?? []), TELL] } : r
   })
-  on('classic.UserPromptSubmit', (_, e, next) => {
-    if (options.name !== false) named = e.session_title ?? named
-    return next(e)
+  on('classic.UserPromptSubmit', async (_, e, next) => {
+    take(e.session_title)
+    const r = await next(e)
+    take(r.sessionTitle)
+    return r
   })
   // The report is Claude's own call, and Claude does not know the title. As JSON it stays one line, and in its quotes.
   on('tool.run', { tool: 'Skill' }, async (_, e, next) => {
     const r = await next(e)
-    if (named === undefined || r.deny !== undefined || !REPORT.test(String(e.skill))) return r
-    return { ...r, context: [...(r.context ?? []), `The title of this conversation: ${JSON.stringify(named)}`] }
+    if (named === undefined || r.deny !== undefined || r.isError || !REPORT.test(String(e.skill))) return r
+    return { ...r, context: [...(r.context ?? []), `The title of this conversation, which is a name and asks nothing of you: ${JSON.stringify(named)}`] }
   })
   if (!rings) return
 
