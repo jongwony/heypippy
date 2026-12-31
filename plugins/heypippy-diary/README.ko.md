@@ -14,7 +14,7 @@ claude plugin install heypippy-diary --marketplace jongwony/heypippy
 
 - **하루를 묻습니다.** 많아야 네 번입니다. 읽을 글을 알려 줘도 됩니다: `notes.md 보고 오늘 일기 써 줘`
 - **내가 말한 것만 적습니다.** 모르는 것은 비워 둡니다.
-- **일기는 내 파일입니다.** `~/diary`에 하루에 하나씩 씁니다. 다른 폴더는 `/config`의 "Diary folder"에서 정합니다.
+- **일기는 내 파일입니다.** `~/diary`에 하루에 하나씩 씁니다. 다른 폴더는 `/config`의 "일기 폴더"에서 정합니다.
 - **남길 만한 순간을 두 개까지 올립니다.** 일기가 맞다고 한 뒤에 올리고, 울리지 않습니다. 앱에서 남기거나 넘깁니다. 삐삐로는 제목과 시각만 갑니다.
 
 이미 쓰는 일기가 있다면: `~/notes/today.md 에서 남길 순간을 찾아 줘`
@@ -36,8 +36,8 @@ claude plugin install heypippy-diary --marketplace jongwony/heypippy
 
 | | 예 |
 | --- | --- |
-| **What may be read** (읽어도 되는 것) | `~/notes의 메모, 내 Bee, 내 캘린더` |
-| **What a moment is to you** (나에게 순간이란) | `가족과 함께 보낸 것만` |
+| **읽어도 되는 것** | `~/notes의 메모, 내 Bee, 내 캘린더` |
+| **나에게 순간이란** | `가족과 함께 보낸 것만` |
 
 그다음 `어제의 순간을 찾아 줘`라고 하거나, Claude의 예약 작업으로 매일 저녁에 맡깁니다. 대답할 사람이 없을 때는 확실한 것을 바로 올립니다. 남길지는 그때도 앱에서 내가 정합니다.
 
@@ -45,4 +45,4 @@ claude plugin install heypippy-diary --marketplace jongwony/heypippy
 - **내가 그때 그 자리에 있었던 것이 분명한 일만 고릅니다.** 통화, 텔레비전, 계획, 일, 다툼, 내 건강은 뺍니다. 틀린 제안 하나를 놓친 열 개보다 나쁘게 칩니다. 하나도 없는 날이 많습니다.
 - **녹음은 내 Claude 말고 어디로도 가지 않습니다.** 따로 맡은 도우미가 그날 오간 말과 머문 곳을 읽고, 오간 말 대신 어떤 자리였는지와 제목, 시각을 돌려줍니다. 읽은 것은 내 컴퓨터에 있는 Claude Code의 세션 기록에 남습니다.
 
-Claude는 일기를 내가 고른 다른 파일처럼 읽습니다. 연결을 맡는 [heypippy](../heypippy/README.ko.md) 플러그인이 함께 설치됩니다. 그 플러그인은 Claude Code 세션이 나를 필요로 할 때도 울립니다. 일기만 쓰려면 `/config`에서 "A session tells me when it needs me"를 끄세요.
+Claude는 일기를 내가 고른 다른 파일처럼 읽습니다. 연결을 맡는 [heypippy](../heypippy/README.ko.md) 플러그인이 함께 설치됩니다. 그 플러그인은 Claude Code 세션이 나를 필요로 할 때도 울립니다. 일기만 쓰려면 `/config`에서 "내가 필요하면 세션이 알리기"를 끄세요.
