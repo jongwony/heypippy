@@ -21,7 +21,7 @@ Your AIs report to one Claude Code on your Mac. It keeps the list of what is ope
 4. Back in the terminal, say `Done`.
 5. When Claude Code asks whether it may subscribe, choose **Yes**.
 
-Have another AI leave a message, and see what it makes of it. As its rules come, it rings between 23:00 and 07:00 only for what cannot wait until morning. If you try it at night, tell it first: `From now until morning, ring as you would by day.` How to connect one: [Connecting your AI](../docs/connect.md). Your other Claude Code sessions report to it with the [heypippy](../plugins/heypippy) plugin, once you switch on "Another AI reads my messages" there.
+As its rules come, it rings between 23:00 and 07:00 only for what cannot wait until morning. If you try it at night, tell it first: `From now until morning, ring as you would by day.` Then have another AI leave a message, and see what it makes of it. How to connect one: [Connecting your AI](../docs/connect.md). Your other Claude Code sessions report to it with the [heypippy](../plugins/heypippy) plugin, once you switch on "Another AI reads my messages" there.
 
 To keep it running, leave with `/exit` and run `./install.sh`. `./install.sh remove` takes it away again.
 
