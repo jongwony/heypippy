@@ -12,8 +12,9 @@ const world = () => {
   const w = { at: { ...well }, healed: null, waits: 0, all: [], failOn: null, locked: true };
   /** What was told: every comment of the watch but the one that keeps its state. */
   Object.defineProperty(w, "comments", { get: () => w.all.filter((c) => c.user.login === BOT && !c.body.includes("<!-- watch")).map((c) => c.body) });
-  w.go = (trial) =>
+  const told = (tells, trial) =>
     run({
+      tells,
       trial,
       owner: "someone",
       thread: 10,
@@ -36,6 +37,9 @@ const world = () => {
         return w.all.push({ id: w.all.length + 1, user: { login: BOT }, ...b }), w.all.at(-1);
       },
     });
+  /** The two workflows one after the other. */
+  w.go = async (trial) => [...(await told("fault", trial)), ...(trial ? [] : await told("end"))];
+  w.told = told;
   return w;
 };
 
@@ -51,7 +55,7 @@ test("a fault is told once in words, stays silent while it lasts, and its end is
   await w.go();
   w.at[HEALTH] = json(503, { ok: false, faults: ["paused"] });
   await w.go();
-  assert.deepEqual(w.comments, ["@someone\n\n**알림 서버: 고장.** 알림 발송이 멈춤, 깨워야 할 계정이 밀림."]);
+  assert.deepEqual(w.comments, ["@someone\n\n알림 서버: 고장. 알림 발송이 멈춤, 깨워야 할 계정이 밀림."]);
   w.at = { ...well };
   await w.go();
   await w.go();
@@ -65,7 +69,18 @@ test("a trial tells a fault that says it is none, and the next run its end", asy
   await w.go(true);
   await w.go();
   await w.go();
-  assert.deepEqual(w.comments.map((c) => c.split("\n\n")[1]), ["**시험(진짜 고장이 아닙니다): 고장.** 답이 404.", "**시험(진짜 고장이 아닙니다): 다시 정상입니다.**"]);
+  assert.deepEqual(w.comments.map((c) => c.split("\n\n")[1]), ["시험(진짜 고장이 아닙니다): 고장. 답이 404.", "시험(진짜 고장이 아닙니다): 다시 정상입니다."]);
+});
+
+test("the workflow of faults tells no end, the one of ends tells no fault and asks nothing while none stands", async () => {
+  const w = world();
+  w.at[HEALTH] = "lost";
+  assert.deepEqual(await w.told("end"), []);
+  assert.deepEqual([w.all.length, w.waits], [0, 0]);
+  assert.deepEqual(await w.told("fault"), ["알림 서버: 고장. 답이 없음."]);
+  w.at = { ...well, [HOME]: json(500, {}) };
+  assert.deepEqual(await w.told("end"), ["알림 서버: 다시 정상입니다."]);
+  assert.deepEqual(await w.told("fault"), ["홈페이지: 고장. 답이 500."]);
 });
 
 test("what is well again at the second look is not told", async () => {
@@ -84,7 +99,7 @@ test("a fault of the home page hides none of the alert server that comes later",
   await w.go();
   w.at[HOME] = json(200, {});
   await w.go();
-  assert.deepEqual(w.comments.map((c) => c.split("\n\n")[1]), ["**홈페이지: 고장.** 답이 500.", "**알림 서버: 고장.** 답이 없음.", "**홈페이지: 다시 정상입니다.**"]);
+  assert.deepEqual(w.comments.map((c) => c.split("\n\n")[1]), ["홈페이지: 고장. 답이 500.", "알림 서버: 고장. 답이 없음.", "홈페이지: 다시 정상입니다."]);
 });
 
 test("an answer that is no JSON, or a fault this watch does not know, is told by its status", async () => {
