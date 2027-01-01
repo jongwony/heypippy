@@ -41,6 +41,7 @@ validated="$(claude plugin validate --strict "$copy/replies" 2>&1)" || { echo "$
 claude plugin test chief-of-staff/replies || bad=1
 scripts/chief-trial.mjs || bad=1
 tested="$(chief-of-staff/test.sh)" || say "chief-of-staff's scripts: $(grep '✘' <<<"$tested")"
+tested="$(scripts/evening.test.sh)" || say "heypippy-diary's evening.sh: $(grep '✘' <<<"$tested")"
 
 # A home folder of somebody's computer, or the value of a key: the place is shown, never the line.
 if git grep -nIE '/(Users|home)/[A-Za-z0-9]|(^|[^A-Za-z0-9_])(p[a-z]1\.[A-Za-z0-9_-]{8}|sk-[A-Za-z0-9-]{20}|gh[pousr]_[A-Za-z0-9]{20})|PRIVATE KEY-----' -- . ':!scripts/check.sh' | cut -d: -f1,2; then
