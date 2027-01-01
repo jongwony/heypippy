@@ -9,12 +9,13 @@ const well = { [HEALTH]: json(200, { ok: true, faults: [] }) };
 
 /** A pull request in memory and a server whose answers `at` sets by address; `healed` is set in as the run waits. */
 const world = () => {
-  const w = { at: { ...well }, healed: null, waits: 0, all: [], failOn: null, locked: true };
+  const w = { at: { ...well }, healed: null, waits: 0, all: [], failOn: null, locked: true, mailed: [] };
   /** What was told: every comment of the watch but the one that keeps its state. */
   Object.defineProperty(w, "comments", { get: () => w.all.filter((c) => c.user.login === BOT && !c.body.includes("<!-- watch")).map((c) => c.body) });
   const told = (tells, trial) =>
     run({
       tells,
+      mail: (lines) => w.mailed.push(lines.join(" ")),
       trial,
       owner: "someone",
       thread: 10,
@@ -61,6 +62,7 @@ test("a fault is told once in words, stays silent while it lasts, and its end is
   await w.go();
   assert.equal(w.comments.length, 2);
   assert.match(w.comments[1], /알림 서버: 다시 정상입니다/);
+  assert.deepEqual(w.mailed, ["알림 서버: 고장. 알림 발송이 멈춤, 깨워야 할 계정이 밀림.", "알림 서버: 다시 정상입니다."]);
 });
 
 test("a trial tells a fault that says it is none, and the next run its end", async () => {
@@ -78,7 +80,9 @@ test("the workflow of faults tells no end, the one of ends tells no fault and as
   assert.deepEqual(await w.told("end"), []);
   assert.deepEqual([w.all.length, w.waits], [0, 0]);
   assert.deepEqual(await w.told("fault"), ["알림 서버: 고장. 답이 없음."]);
-  w.at = { ...well, [HOME]: json(500, {}) };
+  w.at = { ...well };
+  assert.deepEqual(await w.told("fault"), []);
+  w.at[HOME] = json(500, {});
   assert.deepEqual(await w.told("end"), ["알림 서버: 다시 정상입니다."]);
   assert.deepEqual(await w.told("fault"), ["홈페이지: 고장. 답이 500."]);
 });
@@ -117,6 +121,7 @@ test("a run that dies before it kept what it told tells it again, and one that c
   w.at[HEALTH] = "lost";
   w.failOn = "PATCH";
   await assert.rejects(w.go());
+  assert.equal(w.mailed.length, 1, "what could not be kept is mailed all the same");
   w.failOn = "POST";
   await assert.rejects(w.go());
   assert.ok(w.locked, "a run that failed closes the lock again");

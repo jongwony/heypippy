@@ -54,8 +54,8 @@ const kept = (state) =>
 /** Who writes the comments: the state is taken from nobody else's. */
 export const BOT = "github-actions[bot]";
 
-/** One run, which `tells` a "fault" or an "end". `github(method, path, body)` calls the repository's REST API and gives its JSON; `thread` is the pull request's number; `owner` is named in each comment; `word` marks the visit for the server. */
-export const run = async ({ tells, fetch, pause, github, thread, owner, word, trial }) => {
+/** One run, which `tells` a "fault" or an "end". `github(method, path, body)` calls the repository's REST API and gives its JSON; `thread` is the pull request's number; `owner` is named in each comment; `word` marks the visit for the server; `mail(lines)` has the lines mailed. */
+export const run = async ({ tells, fetch, pause, github, thread, owner, word, trial, mail }) => {
   // The oldest come first, so the one that keeps the state is on the first page however many follow.
   const writes = async (work) => {
     await github("DELETE", `/issues/${thread}/lock`);
@@ -72,7 +72,8 @@ export const run = async ({ tells, fetch, pause, github, thread, owner, word, tr
   const { lines, state } = TELLS[tells](was, await look({ fetch, pause, word, trial }));
   if (lines.length === 0) return [];
   return writes(async () => {
-    // The comment first: a run that dies between the two tells a change twice, never not at all.
+    // The mail first: a run that dies before it kept the change tells it twice, never not at all.
+    mail(lines);
     await github("POST", `/issues/${thread}/comments`, { body: `@${owner}\n\n${lines.join("\n\n")}` });
     await github("PATCH", `/issues/comments/${own.id}`, { body: kept(state) });
     return lines;
@@ -90,7 +91,6 @@ if (process.argv[1] === import.meta.filename) {
     if (!r.ok) throw new Error(`GitHub ${method} ${path.split("?")[0]}: ${r.status}`);
     return r.status === 204 ? null : r.json();
   };
-  const told = await run({ tells: WATCH_TELLS, fetch: globalThis.fetch, pause: () => new Promise((r) => setTimeout(r, 150_000)), github, thread: WATCH_THREAD, owner: GITHUB_REPOSITORY_OWNER, word: WATCH_WORD, trial: WATCH_TRIAL === "true" });
-  appendFileSync(GITHUB_OUTPUT, `told=${told.join(" ")}\n`);
+  const told = await run({ tells: WATCH_TELLS, fetch: globalThis.fetch, pause: () => new Promise((r) => setTimeout(r, 150_000)), github, thread: WATCH_THREAD, owner: GITHUB_REPOSITORY_OWNER, word: WATCH_WORD, trial: WATCH_TRIAL === "true", mail: (lines) => appendFileSync(GITHUB_OUTPUT, `told=${lines.join(" ")}\n`) });
   console.log(told.length === 0 ? "nothing changed" : told.join("\n"));
 }

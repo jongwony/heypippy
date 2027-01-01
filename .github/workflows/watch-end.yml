@@ -16,10 +16,11 @@ jobs:
     outputs:
       told: ${{ steps.watch.outputs.told }}
     steps:
+      # Its own failure would be mailed as the end of a fault: both steps stay silent, and the next run tells.
       - uses: actions/checkout@v7
+        continue-on-error: true
         with:
           sparse-checkout: .github/watch
-      # Its own failure would be mailed as the end of a fault: it stays silent, and the next run tells.
       - id: watch
         continue-on-error: true
         run: node .github/watch/watch.mjs
