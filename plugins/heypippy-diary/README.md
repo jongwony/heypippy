@@ -59,7 +59,7 @@ Hey Pippy asks once, at 9 pm: "How was your day?" You type a line into the notif
 - A day on which it was not run by 9 pm has no question, and what you replied the evening before can be lost: Hey Pippy erases a reply a day after a session of yours first saw it. A task of the desktop app runs while the app is open and the computer is awake; a missed one is made up for at the next start.
 - A diary folder whose name holds `"`, `$`, a backtick or `\` is not for this: what the evening question keeps of its evenings would land in a folder of another name.
 - Your reply passes through Hey Pippy's server. It is erased there once the morning's run has written the entry, and otherwise a day after a session of yours first read it, or seven days after you wrote it if none did.
-- To reply you need version 0.3.0 of the app. Tried so far in Claude Code, with a pretended server and invented evenings; not with an iPhone.
+- To reply you need version 0.3.0 of the app. A reply typed on an iPhone has been seen to reach Claude Code and be acted on, with the heypippy plugin. This evening question has been tried only with a pretended server and invented evenings.
 
 ## From your notes, your Bee or your calendar, by itself
 
