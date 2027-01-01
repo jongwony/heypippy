@@ -21,7 +21,7 @@
 4. 터미널로 돌아와 `했어`라고 말합니다.
 5. 구독을 허용할지 물으면 **Yes**를 고릅니다.
 
-다른 AI에게 메시지를 하나 남기게 하고 어떻게 하는지 보세요. AI를 연결하는 방법은 [내 AI 연결하기](../docs/connect.ko.md)에 있습니다. 다른 Claude Code 세션은 [heypippy](../plugins/heypippy/README.ko.md) 플러그인에서 "다른 AI가 내 메시지를 읽음"을 켜면 CEO 스태프에게 보고합니다.
+처음 규칙에서는 밤 11시부터 아침 7시 사이에 아침까지 기다릴 수 없는 일만 울립니다. 밤에 해 볼 때는 먼저 `지금부터 아침까지는 낮처럼 울려 줘.`라고 말하세요. 그런 다음 다른 AI에게 메시지를 하나 남기게 하고 어떻게 하는지 보세요. AI를 연결하는 방법은 [내 AI 연결하기](../docs/connect.ko.md)에 있습니다. 다른 Claude Code 세션은 [heypippy](../plugins/heypippy/README.ko.md) 플러그인에서 "다른 AI가 내 메시지를 읽음"을 켜면 CEO 스태프에게 보고합니다.
 
 계속 켜 두려면 `/exit`로 나와 `./install.sh`를 실행합니다. `./install.sh remove`를 실행하면 지워집니다.
 
