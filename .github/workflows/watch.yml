@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "3-59/10 * * * *"
   workflow_dispatch:
+    inputs:
+      trial:
+        description: Tell a fault that is none. The next run tells its end.
+        type: boolean
+        default: false
 permissions:
   contents: read
   pull-requests: write
@@ -21,3 +26,4 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           WATCH_WORD: ${{ secrets.WATCH_WORD }}
           WATCH_THREAD: "11"
+          WATCH_TRIAL: ${{ inputs.trial }}

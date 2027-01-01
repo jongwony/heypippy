@@ -11,6 +11,9 @@ export const TARGETS = [
   { name: "홈페이지", url: "https://heypippy.com/", status: 200 },
 ];
 
+/** An address that is wrong on purpose: a run by hand with `trial` on tells it as a fault, and the next run without it as mended. */
+export const TRIAL = { name: "시험(진짜 고장이 아닙니다)", url: "https://heypippy.com/watch-trial", status: 200 };
+
 const STATE = /<!-- watch (\{.*?\}) -->/;
 
 /** Null where the target answers well, else what is wrong in a few words. It never throws. */
@@ -27,12 +30,13 @@ export const ask = async (target, fetch, word) => {
 };
 
 /** What is wrong with each target that answers badly twice, `pause` apart. */
-export const look = async ({ fetch, pause, word }) => {
-  const first = await Promise.all(TARGETS.map((t) => ask(t, fetch, word)));
+export const look = async ({ fetch, pause, word, trial = false }) => {
+  const targets = trial ? [...TARGETS, TRIAL] : TARGETS;
+  const first = await Promise.all(targets.map((t) => ask(t, fetch, word)));
   if (first.every((w) => w === null)) return {};
   await pause();
-  const again = await Promise.all(TARGETS.map((t, i) => (first[i] === null ? null : ask(t, fetch, word))));
-  return Object.fromEntries(TARGETS.flatMap((t, i) => (again[i] === null ? [] : [[t.name, again[i]]])));
+  const again = await Promise.all(targets.map((t, i) => (first[i] === null ? null : ask(t, fetch, word))));
+  return Object.fromEntries(targets.flatMap((t, i) => (again[i] === null ? [] : [[t.name, again[i]]])));
 };
 
 /** The lines to tell on the way from `was` to `is`, both by target name. A fault that only changed its words is not told again. */
@@ -48,8 +52,8 @@ const kept = (state) =>
 export const BOT = "github-actions[bot]";
 
 /** One run. `github(method, path, body)` calls the repository's REST API and gives its JSON; `thread` is the pull request's number; `owner` is named in each comment; `word` marks the visit for the server. */
-export const run = async ({ fetch, pause, github, thread, owner, word }) => {
-  const is = await look({ fetch, pause, word });
+export const run = async ({ fetch, pause, github, thread, owner, word, trial }) => {
+  const is = await look({ fetch, pause, word, trial });
   // The oldest come first, so the one that keeps the state is on the first page however many follow.
   const writes = async (work) => {
     await github("DELETE", `/issues/${thread}/lock`);
@@ -73,7 +77,7 @@ export const run = async ({ fetch, pause, github, thread, owner, word }) => {
 };
 
 if (process.argv[1] === import.meta.filename) {
-  const { GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_REPOSITORY_OWNER, WATCH_WORD, WATCH_THREAD } = process.env;
+  const { GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_REPOSITORY_OWNER, WATCH_WORD, WATCH_THREAD, WATCH_TRIAL } = process.env;
   const github = async (method, path, b) => {
     const r = await globalThis.fetch(`https://api.github.com/repos/${GITHUB_REPOSITORY}${path}`, {
       method,
@@ -83,6 +87,6 @@ if (process.argv[1] === import.meta.filename) {
     if (!r.ok) throw new Error(`GitHub ${method} ${path.split("?")[0]}: ${r.status}`);
     return r.status === 204 ? null : r.json();
   };
-  const told = await run({ fetch: globalThis.fetch, pause: () => new Promise((r) => setTimeout(r, 150_000)), github, thread: WATCH_THREAD, owner: GITHUB_REPOSITORY_OWNER, word: WATCH_WORD });
+  const told = await run({ fetch: globalThis.fetch, pause: () => new Promise((r) => setTimeout(r, 150_000)), github, thread: WATCH_THREAD, owner: GITHUB_REPOSITORY_OWNER, word: WATCH_WORD, trial: WATCH_TRIAL === "true" });
   console.log(told.length === 0 ? "nothing changed" : told.join("\n"));
 }
