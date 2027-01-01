@@ -1,0 +1,77 @@
+// The watch outside the server: asks its public addresses and tells the owner once as one stops answering well and
+// once as it is well again. GitHub Actions runs it (../workflows/watch.yml). It speaks in the pull request that brought
+// it here, which is locked: this repository takes no issues. Each change is one comment there, which GitHub mails to
+// whom it names, and what it told last stands in its first comment, which it edits without a mail.
+
+/** What each address has to answer: a status, and for /v1/health what its faults mean. */
+export const TARGETS = [
+  { name: "알림 서버", url: "https://api.heypippy.com/v1/health", status: 200, faults: { store: "데이터베이스가 답하지 않음", minute: "매분 점검이 끝나지 않음", paused: "알림 발송이 멈춤", late: "깨워야 할 계정이 밀림", missed: "최근 알림이 아무에게도 닿지 않음" } },
+  { name: "AI 연결 서버", url: "https://mcp.heypippy.com/.well-known/oauth-authorization-server", status: 200 },
+  { name: "홈페이지", url: "https://heypippy.com/", status: 200 },
+];
+
+const STATE = /<!-- watch (\{.*?\}) -->/;
+
+/** Null where the target answers well, else what is wrong in a few words. It never throws. */
+export const ask = async (target, fetch, word) => {
+  try {
+    const r = await fetch(target.url + (target.faults && word ? `?watch=${word}` : ""), { signal: AbortSignal.timeout(20_000), redirect: "manual" });
+    if (r.status === target.status) return null;
+    const faults = target.faults ? await r.json().then((b) => b?.faults, () => null) : null;
+    const words = Array.isArray(faults) ? faults.map((f) => target.faults[f]).filter(Boolean) : [];
+    return words.length > 0 ? words.join(", ") : `답이 ${r.status}`;
+  } catch {
+    return "답이 없음";
+  }
+};
+
+/** What is wrong with each target that answers badly twice, `pause` apart. */
+export const look = async ({ fetch, pause, word }) => {
+  const first = await Promise.all(TARGETS.map((t) => ask(t, fetch, word)));
+  if (first.every((w) => w === null)) return {};
+  await pause();
+  const again = await Promise.all(TARGETS.map((t, i) => (first[i] === null ? null : ask(t, fetch, word))));
+  return Object.fromEntries(TARGETS.flatMap((t, i) => (again[i] === null ? [] : [[t.name, again[i]]])));
+};
+
+/** The lines to tell on the way from `was` to `is`, both by target name. A fault that only changed its words is not told again. */
+export const changes = (was, is) => [
+  ...Object.keys(is).filter((n) => !(n in was)).map((n) => `**${n}: 고장.** ${is[n]}.`),
+  ...Object.keys(was).filter((n) => !(n in is)).map((n) => `**${n}: 다시 정상입니다.**`),
+];
+
+const kept = (state) =>
+  `GitHub가 10분마다 삐삐 서버를 바깥에서 확인합니다. GitHub가 바쁘면 늦거나 건너뜁니다. 고장이 나면 한 번, 나으면 한 번 여기에 글을 답니다. 이 글은 지우거나 고치지 마세요.\n\n<!-- watch ${JSON.stringify(state)} -->`;
+
+/** Who writes the comments: the state is taken from nobody else's. */
+export const BOT = "github-actions[bot]";
+
+/** One run. `github(method, path, body)` calls the repository's REST API and gives its JSON; `thread` is the pull request's number; `owner` is named in each comment; `word` marks the visit for the server. */
+export const run = async ({ fetch, pause, github, thread, owner, word }) => {
+  const is = await look({ fetch, pause, word });
+  // The oldest come first, so the one that keeps the state is on the first page however many follow.
+  const comments = await github("GET", `/issues/${thread}/comments?per_page=100`);
+  const own = comments.find((c) => c.user?.login === BOT && STATE.test(c.body ?? "")) ?? (await github("POST", `/issues/${thread}/comments`, { body: kept({}) }));
+  const was = JSON.parse(STATE.exec(own.body)[1]);
+  const lines = changes(was, is);
+  if (lines.length === 0) return [];
+  // The comment first: a run that dies between the two tells a change twice, never not at all.
+  await github("POST", `/issues/${thread}/comments`, { body: `@${owner}\n\n${lines.join("\n")}` });
+  await github("PATCH", `/issues/comments/${own.id}`, { body: kept(is) });
+  return lines;
+};
+
+if (process.argv[1] === import.meta.filename) {
+  const { GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_REPOSITORY_OWNER, WATCH_WORD, WATCH_THREAD } = process.env;
+  const github = async (method, path, b) => {
+    const r = await globalThis.fetch(`https://api.github.com/repos/${GITHUB_REPOSITORY}${path}`, {
+      method,
+      headers: { authorization: `Bearer ${GITHUB_TOKEN}`, accept: "application/vnd.github+json" },
+      ...(b === undefined ? {} : { body: JSON.stringify(b) }),
+    });
+    if (!r.ok) throw new Error(`GitHub ${method} ${path.split("?")[0]}: ${r.status}`);
+    return r.status === 204 ? null : r.json();
+  };
+  const told = await run({ fetch: globalThis.fetch, pause: () => new Promise((r) => setTimeout(r, 150_000)), github, thread: WATCH_THREAD, owner: GITHUB_REPOSITORY_OWNER, word: WATCH_WORD });
+  console.log(told.length === 0 ? "nothing changed" : told.join("\n"));
+}
