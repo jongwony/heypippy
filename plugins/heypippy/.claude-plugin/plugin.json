@@ -1,7 +1,7 @@
 {
   "name": "heypippy",
   "displayName": "Hey Pippy",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Hey Pippy (삐삐), the iPhone app for alerts from you and your AI: a session of Claude Code rings once when it needs you, takes your reply from the alert, and can read what your other AIs left and ring only for what needs you",
   "author": {
     "name": "Hey Pippy",
@@ -11,7 +11,7 @@
   "repository": "https://github.com/jongwony/heypippy",
   "license": "MIT",
   "icon": "./icon.png",
-  "documentationUrl": "https://heypippy.com/en",
+  "documentationUrl": "https://heypippy.com/en/guide",
   "supportUrl": "https://heypippy.com/en",
   "privacyPolicyUrl": "https://heypippy.com/privacy/en",
   "keywords": [

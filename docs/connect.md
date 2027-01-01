@@ -8,9 +8,9 @@ The address is the same for every AI: `https://mcp.heypippy.com/mcp`
 2. For the AI that is to receive messages, read [What it may do](#what-it-may-do) first. In the Hey Pippy app, under 설정 → AI 연결 → AI 연결하기 (Settings → AI connections → Connect an AI), pick your AI, or "그 밖의 AI" (Another AI) if it is not in the list, and press "승인 화면이 열렸으면 코드 만들기" (Make a code once the approval page is open). Check the name, or enter one where there is none, and press "코드 만들기" (Make a code). The code works once, for 10 minutes.
 3. See that the server address on the page in your browser is the one in your AI, type the code there and press "Connect". Never type it into a chat.
 
-**Claude, ChatGPT, Gemini, Claude Code**: step by step in the [guide](https://heypippy.com/en).
+**Claude, ChatGPT, Gemini, Claude Code**: step by step in the [guide](https://heypippy.com/en/guide).
 
-**Muse**: the Muse app on a Mac can send you alerts and, if you keep an AI that receives messages, leave messages for it too. The steps are in [Connecting Muse](https://heypippy.com/en#connect-muse).
+**Muse**: the Muse app on a Mac can send you alerts and, if you keep an AI that receives messages, leave messages for it too. The steps are in [Connecting Muse](https://heypippy.com/en/guide#connect-muse).
 
 **An agent you made**: sign in by OAuth with PKCE (S256) and the client ID `heypippy-agent`, no secret, and return to `http://127.0.0.1/callback` on any port.
 
