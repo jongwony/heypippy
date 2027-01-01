@@ -14,7 +14,7 @@ Needs iOS 26 or later.
 
 **Reply to any alert**
 
-- Hold an alert that asked nothing, or one you made yourself, and reply to it too. The AI that receives your messages reads that reply, so connect one first. If you connected it earlier, turn its "답장 읽기" (Read replies) off and on again.
+- Hold an alert whose AI waits for no answer, or one you made yourself, and reply to it too. The AI that receives your messages reads that reply, so connect one first. If you connected it earlier, turn its "답장 읽기" (Read replies) off and on again.
 - The reply button names the AI that reads your reply, as in "Claude에 답장" (Reply to Claude). Sometimes it cannot show the name.
 - Reply to a question the AI no longer waits on, and the app says that it did not send the reply for that reason.
 - A long alert ends with "… 글이 더 있습니다. 삐삐에서 보세요." (There is more. See it in Hey Pippy.)
@@ -23,13 +23,13 @@ Needs iOS 26 or later.
 
 - Write only a day, as in "금요일 장보기" (Friday shopping), or a date such as "31일", "내년 1월 2일" or "1/2 9시", and it offers to set it.
 - It reads times and days in English too, as in "call mom at 8pm" or "Friday gym".
-- Where morning and evening are both possible, it offers both. Of words it cannot set, it tells you that the alert is not set to them.
+- Where morning and evening are both possible, it offers both. It tells you when words it cannot set are left out of the alert's time.
 - Pick a time that has passed, and it tells you beforehand whether the alert rings at once or cannot be made.
 
 **Mistakes are easier to undo**
 
 - Undo a moment you just recorded, or one you just saved from "인상 깊은 순간들" (Memorable moments), within 10 seconds.
-- If the time of an alert changes on another device while you edit it, the app tells you that first. If the alert ended meanwhile, make a new one of what you wrote.
+- If the time of an alert changes on another device while you edit it, the app tells you that first. If the alert ended meanwhile, you can make a new one of what you wrote.
 - Before you cancel an alert or end a connection, the app says first what cannot be undone.
 
 **Moments in Google Calendar**
@@ -46,7 +46,7 @@ Needs iOS 26 or later.
 **Screens are easier to use**
 
 - Open an alert from the middle of a long list and come back: the list is where you left it.
-- At the largest text size, words are not broken in the middle and buttons stay on the screen.
+- At the largest text size, a word that fits on a line is not broken in the middle, and buttons stay on the screen.
 - Paste text copied from a chat into an empty link field, and only the address stays, where there is one address and its end is clear.
 
 ## 0.3.0

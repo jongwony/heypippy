@@ -21,7 +21,7 @@
 ## Making an alert
 
 - Give it a title and a minute. A message, a note, a link, an importance and a time limit are up to you. A link needs no https:// in front. <!-- make -->
-- Write the day or the time in the title, in Korean ("내일 3시") or English ("call mom at 8pm"), and one press sets it. Where it cannot read one, it tells you that the alert is not set to it. <!-- title -->
+- Write the day or the time in the title, in Korean ("내일 3시") or English ("call mom at 8pm"), and one press sets it. It tells you when a date it cannot read is left out of the alert's time. <!-- title -->
 - Start one from the app's icon, Control Center, the Lock Screen or the Action button. <!-- ways -->
 - Tell Siri "Make an alert with Hey Pippy", or use it in Shortcuts. Asked twice for the same title and time, it makes one alert. <!-- siri -->
 - With Siri AI on iOS 27, say it in one sentence, and change the alert you just made. <!-- siri-ai -->
@@ -32,7 +32,7 @@
 - Tap its title, message or time to change it. An alert that already came rings again at its new time. <!-- edit -->
 - Hold it on the first screen to put it off by an hour or a day. Press "되돌리기" (undo) right after, and it goes back to its original time. <!-- postpone -->
 - Cancel it. If that fails, the first screen keeps telling you. <!-- cancel -->
-- Changed on another device meanwhile? Nothing is overwritten until you have seen it. If the alert ended meanwhile, make a new one of what you wrote. <!-- conflict -->
+- Changed on another device meanwhile? Nothing is overwritten until you have seen it. If the alert ended meanwhile, you can make a new one of what you wrote. <!-- conflict -->
 
 ## Seeing your alerts
 
@@ -53,14 +53,14 @@
 - Your AI alerts you now, at a set minute, or in a few minutes, with a link to the work. <!-- ai-alert -->
 - It reads your alerts that have a message or a link, and your time zone, and tells you whether an alert arrived. It never sees your notes. <!-- ai-read -->
 - It changes and cancels the alerts it made itself before they ring, if you allow that, and never yours. <!-- ai-change -->
-- When your AI waits for an answer to its alert, hold the alert and reply. The iPhone has to be unlocked. Only the AI that asked reads it, and only if you let it read replies. Reply to any other alert too, your own included: the AI that receives your messages reads that, so connect one first. The button can name who reads your reply, and the alert's screen shows whether that AI has said it received it. <!-- ai-ask -->
+- When your AI waits for an answer to its alert, hold the alert and reply. The iPhone has to be unlocked. Only the AI that asked reads it, and only if you let it read replies. Reply to any other alert too, your own included. An alert that reads like a question is one of these if the AI did not say it waits. The AI that receives your messages reads that reply, so connect one first. The button can name who reads your reply, and the alert's screen shows whether that AI has said it received it. <!-- ai-ask -->
 - Each AI has a limit, and you see how much of it is used. <!-- limits -->
 - Your own program can use a key instead. A key reads and changes every alert, notes included. <!-- key -->
 
 ## Messages for your AI
 
 - Other AIs leave messages for yours without ringing you. One that you let read replies can ask yours for an answer, and reads it. <!-- leave -->
-- One AI of yours receives them, or a program of yours with a key. Claude Code on a Mac or Linux computer becomes that AI by one line you paste into its terminal; that is still a beta, and needs a paid Claude plan. Once it marks a message received, its text is deleted. <!-- receive -->
+- One AI of yours receives them, or a program of yours with a key. Claude Code on a Mac or Linux computer becomes that AI by one line you paste into its terminal, and receives only while it runs; that is still a beta, and needs a paid Claude plan. Once it marks a message received, its text is deleted. <!-- receive -->
 
 ## Moments
 
