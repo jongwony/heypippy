@@ -2,6 +2,53 @@
 
 [한국어](releases.ko.md) · Everything it does today: [What you can do with Hey Pippy](features.md).
 
+## 0.4.0
+
+Needs iOS 26 or later.
+
+**It shows you the way at the start**
+
+- "처음 해 보기" (First steps) lights up what to tap, one thing at a time, to your first alert. Stop whenever you want, and do it again from the settings.
+- It goes on to connecting an AI and to your first reply to a question of that AI. Without an AI, the first alert is enough.
+- It shows how to keep an AI on a computer that receives the messages other AIs leave, by one line you paste into the terminal. It needs a Mac or a Linux computer and a paid Claude plan, and is still a beta.
+
+**Reply to any alert**
+
+- Hold an alert that asked nothing, or one you made yourself, and reply to it too. The AI that receives your messages reads that reply, so connect one first. If you connected it earlier, turn its "답장 읽기" (Read replies) off and on again.
+- The reply button names the AI that reads your reply, as in "Claude에 답장" (Reply to Claude). Sometimes it cannot show the name.
+- Reply to a question the AI no longer waits on, and the app says that it did not send the reply for that reason.
+- A long alert ends with "… 글이 더 있습니다. 삐삐에서 보세요." (There is more. See it in Hey Pippy.)
+
+**Dates in titles are read better**
+
+- Write only a day, as in "금요일 장보기" (Friday shopping), or a date such as "31일", "내년 1월 2일" or "1/2 9시", and it offers to set it.
+- It reads times and days in English too, as in "call mom at 8pm" or "Friday gym".
+- Where morning and evening are both possible, it offers both. Of words it cannot set, it tells you that the alert is not set to them.
+- Pick a time that has passed, and it tells you beforehand whether the alert rings at once or cannot be made.
+
+**Mistakes are easier to undo**
+
+- Undo a moment you just recorded, or one you just saved from "인상 깊은 순간들" (Memorable moments), within 10 seconds.
+- If the time of an alert changes on another device while you edit it, the app tells you that first. If the alert ended meanwhile, make a new one of what you wrote.
+- Before you cancel an alert or end a connection, the app says first what cannot be undone.
+
+**Moments in Google Calendar**
+
+- If you use Google Calendar, the app shows how to have your moments go there.
+
+**Connecting an AI is easier**
+
+- Gemini is in the list of AIs to connect.
+- The address of the page that takes the code stands under the code.
+- Press several switches for what an AI may do in a row, and all of them change. Turn off "알림 보내기·읽기" (send and read alerts), and the app says what went off with it.
+- If an AI's alert limit is too low for you, tell us by mail from right below the limit.
+
+**Screens are easier to use**
+
+- Open an alert from the middle of a long list and come back: the list is where you left it.
+- At the largest text size, words are not broken in the middle and buttons stay on the screen.
+- Paste text copied from a chat into an empty link field, and only the address stays, where there is one address and its end is clear.
+
 ## 0.3.0
 
 Needs iOS 26 or later.
