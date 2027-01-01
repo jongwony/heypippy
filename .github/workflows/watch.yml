@@ -1,0 +1,23 @@
+name: watch
+on:
+  schedule:
+    - cron: "3-59/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: watch
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/watch
+      - run: node .github/watch/watch.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          WATCH_WORD: ${{ secrets.WATCH_WORD }}
+          WATCH_THREAD: "11"
