@@ -2,6 +2,37 @@
 
 [한국어](releases.ko.md) · Everything it does today: [What you can do with Hey Pippy](features.md).
 
+## 0.5.0
+
+Needs iOS 26 or later.
+
+**Sign in with Google, too**
+
+- An account made with Apple and one made with Google are separate. To go on seeing the alerts you have now, sign in with Apple. Hey Pippy does not ask for your name or mail address.
+
+**Hold an alert that came, inside the app as well**
+
+- Hold one of the recent alerts on the first screen to get it again in 10 minutes, in an hour, or tomorrow at the same minute.
+- Where an AI would read your reply and you have not replied yet, you can reply there too.
+- Unfold a stacked card first. The list of past alerts takes neither yet.
+- A reply you began and closed stays on this device for up to 14 days. Open it again and go on writing.
+
+**See what became of your reply**
+
+- Read a reply you sent again on its alert's screen, and see when the AI took it. Once the AI says it received it, the screen says that instead.
+- Reply to an AI that does not go on by itself, and the app tells you to ask that AI to read your reply.
+- Replies that the server refused wait at the edge of the first screen. Copy the words there and go on in the conversation they belong to.
+
+**Similar alerts become one card**
+
+- On an iPhone with Apple Intelligence, turn on "알림 묶어 보기" (Group alerts) and choose "주제별" (By topic): each topic is one card. Tap it, and it unfolds in its place.
+
+**Connecting an AI**
+
+- Muse is in the list of AIs to connect.
+- A button opens the pages of ChatGPT and Gemini for adding a connector in your browser as well. Your plan or account may not allow it; where a phone does not do, use a computer.
+- The Claude Code that receives your messages hears your replies too and goes on working. It does so only while it runs and may read replies. If you connected it in 0.4.0, start it again with the line called "다음에 켤 때 쓰는 줄" (The line for next time); if earlier, connect it anew. Still a beta.
+
 ## 0.4.0
 
 Needs iOS 26 or later.
