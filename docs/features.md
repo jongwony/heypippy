@@ -1,6 +1,6 @@
 # What you can do with Hey Pippy
 
-[한국어](features.ko.md) · Version 0.4.0, for iPhone with iOS 26 or later. The app's screens are in Korean for now. <!-- languages -->
+[한국어](features.ko.md) · Version 0.5.0, for iPhone with iOS 26 or later. The app's screens are in Korean for now. <!-- languages -->
 
 ## Starting
 
@@ -12,7 +12,7 @@
 - A device that is off or offline when it is sent does not ring later. An alert can come late, or not at all. <!-- missed -->
 - It shows its title and message on the Lock Screen; where a message is long, it says that there is more in the app. It comes through a Focus that allows time-sensitive alerts. <!-- seen -->
 - A tap opens its link, in the browser or in another app. Without a link, it opens the alert. <!-- tap -->
-- Hold it to get it again in 10 minutes, in an hour, or tomorrow at the same minute. <!-- again -->
+- Hold it to get it again in 10 minutes, in an hour, or tomorrow at the same minute. The recent alerts inside the app take this too. <!-- again -->
 - Hold the app's icon to snooze this iPhone for 1, 3 or 8 hours. What came meanwhile rings once, together, when the time is up. <!-- snooze -->
 - The app's icon counts the alerts you have not opened, until you open the app. <!-- badge -->
 - While your iPhone is locked, an alert may go to its paired Apple Watch instead. <!-- watch -->
@@ -38,7 +38,7 @@
 
 - The first screen lists what is coming and what came in the last hours. Without a connection, it shows the upcoming alerts this iPhone last loaded. <!-- home -->
 - A timeline shows both at a glance. Two fingers widen it, one moves it. <!-- timeline -->
-- On an iPhone with Apple Intelligence, similar alerts can be grouped. <!-- groups -->
+- On an iPhone with Apple Intelligence, similar alerts can be grouped, one card for each topic. <!-- groups -->
 - The first screen names alerts that did not ring or may not have, and says why alerts cannot come. <!-- why -->
 - Find past alerts by date and word, and see when each was made, when its time was changed, when it was sent and when it arrived. <!-- past -->
 - Widgets in three sizes, four on iOS 27, show the recent alerts, on the Home Screen and in StandBy. <!-- widget -->
@@ -47,20 +47,20 @@
 
 ## Your AI
 
-- Connect Claude, ChatGPT, Gemini, Claude Code or another AI with a code that works for 10 minutes: [how](connect.md). <!-- connect -->
+- Connect Claude, ChatGPT, Gemini, Claude Code, Muse or another AI with a code that works for 10 minutes: [how](connect.md). <!-- connect -->
 - Decide what each one may do as you connect it, and switch it on and off later on the connection's screen. That never grows by itself. <!-- rights -->
 - See what each may do and when it was last used, rename it, and end it. Alerts it has already set still ring; its suggested moments still on the first screen and the replies it has not received yet are deleted. <!-- connections -->
 - Your AI alerts you now, at a set minute, or in a few minutes, with a link to the work. <!-- ai-alert -->
 - It reads your alerts that have a message or a link, and your time zone, and tells you whether an alert arrived. It never sees your notes. <!-- ai-read -->
 - It changes and cancels the alerts it made itself before they ring, if you allow that, and never yours. <!-- ai-change -->
-- When your AI waits for an answer to its alert, hold the alert and reply. The iPhone has to be unlocked. Only the AI that asked reads it, and only if you let it read replies. Reply to any other alert too, your own included. An alert that reads like a question is one of these if the AI did not say it waits. The AI that receives your messages reads that reply, so connect one first. The button can name who reads your reply, and the alert's screen shows whether that AI has said it received it. <!-- ai-ask -->
+- When your AI waits for an answer to its alert, hold the alert and reply, also among the recent alerts inside the app. The iPhone has to be unlocked. Only the AI that asked reads it, and only if you let it read replies. Reply to any other alert too, your own included. An alert that reads like a question is one of these if the AI did not say it waits. The AI that receives your messages reads that reply, so connect one first. The button can name who reads your reply, and the alert's screen shows whether that AI has taken it and whether it has said it received it. Replies that the server refused wait at the edge of the first screen. <!-- ai-ask -->
 - Each AI has a limit, and you see how much of it is used. <!-- limits -->
 - Your own program can use a key instead. A key reads and changes every alert, notes included. <!-- key -->
 
 ## Messages for your AI
 
 - Other AIs leave messages for yours without ringing you. One that you let read replies can ask yours for an answer, and reads it. <!-- leave -->
-- One AI of yours receives them, or a program of yours with a key. Claude Code on a Mac or Linux computer becomes that AI by one line you paste into its terminal, and receives only while it runs; that is still a beta, and needs a paid Claude plan. Once the receiver marks a message received, its text is deleted. <!-- receive -->
+- One AI of yours receives them, or a program of yours with a key. Claude Code on a Mac or Linux computer becomes that AI by one line you paste into its terminal, and receives only while it runs. If you let it read replies, it hears yours too and goes on working; that is still a beta, and needs a paid Claude plan. Once the receiver marks a message received, its text is deleted. <!-- receive -->
 
 ## Moments
 
@@ -73,7 +73,7 @@
 
 ## Your data
 
-- You sign in with Apple. Hey Pippy does not ask for your name or mail address. A sign-in ends 30 days after its last use, and an alert that arrives counts as use. Alerts already set still come after that. <!-- signin -->
+- You sign in with Apple or with Google; the two are separate accounts. Hey Pippy does not ask for your name or mail address. A sign-in ends 30 days after its last use, and an alert that arrives counts as use. Alerts already set still come after that. <!-- signin -->
 - Moments you write yourself, and what is read from your calendar, are never sent to Hey Pippy's server. The moments your AI suggests come by way of the server. Their words are deleted there when you save or dismiss them; left alone, they are deleted when Hey Pippy is used after a day has passed. Times in titles are read, and alerts grouped, on your device. <!-- on-device -->
 - The words of your alerts are stored encrypted. <!-- encrypted -->
 - Sign out, and this device gets no more alerts; those it showed go away. <!-- signout -->
