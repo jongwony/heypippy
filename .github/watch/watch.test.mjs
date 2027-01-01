@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { BOT, TARGETS, run } from "./watch.mjs";
+import { BOT, TARGETS, TRIAL, run } from "./watch.mjs";
 
 const HEALTH = TARGETS[0].url, HOME = TARGETS[2].url;
 const json = (status, body) => ({ status, json: async () => body });
@@ -12,8 +12,9 @@ const world = () => {
   const w = { at: { ...well }, healed: null, waits: 0, all: [], failOn: null, locked: true };
   /** What was told: every comment of the watch but the one that keeps its state. */
   Object.defineProperty(w, "comments", { get: () => w.all.filter((c) => c.user.login === BOT && !c.body.includes("<!-- watch")).map((c) => c.body) });
-  w.go = () =>
+  w.go = (trial) =>
     run({
+      trial,
       owner: "someone",
       thread: 10,
       fetch: async (url) => {
@@ -56,6 +57,15 @@ test("a fault is told once in words, stays silent while it lasts, and its end is
   await w.go();
   assert.equal(w.comments.length, 2);
   assert.match(w.comments[1], /알림 서버: 다시 정상입니다/);
+});
+
+test("a trial tells a fault that says it is none, and the next run its end", async () => {
+  const w = world();
+  w.at[TRIAL.url] = json(404, {});
+  await w.go(true);
+  await w.go();
+  await w.go();
+  assert.deepEqual(w.comments.map((c) => c.split("\n\n")[1]), ["**시험(진짜 고장이 아닙니다): 고장.** 답이 404.", "**시험(진짜 고장이 아닙니다): 다시 정상입니다.**"]);
 });
 
 test("what is well again at the second look is not told", async () => {
