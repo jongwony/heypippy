@@ -9,7 +9,7 @@ const well = { [HEALTH]: json(200, { ok: true, faults: [] }) };
 
 /** A pull request in memory and a server whose answers `at` sets by address; `healed` is set in as the run waits. */
 const world = () => {
-  const w = { at: { ...well }, healed: null, waits: 0, all: [], failOn: null };
+  const w = { at: { ...well }, healed: null, waits: 0, all: [], failOn: null, locked: true };
   /** What was told: every comment of the watch but the one that keeps its state. */
   Object.defineProperty(w, "comments", { get: () => w.all.filter((c) => c.user.login === BOT && !c.body.includes("<!-- watch")).map((c) => c.body) });
   w.go = () =>
@@ -27,6 +27,8 @@ const world = () => {
       },
       github: async (method, path, b) => {
         if (w.failOn === method) throw new Error(`GitHub ${method}: 502`);
+        if (path === "/issues/10/lock") return (w.locked = method === "PUT"), null;
+        assert.ok(method === "GET" || !w.locked, "GitHub takes no word where the lock is closed");
         if (method === "PATCH") return Object.assign(w.all.find((c) => path === `/issues/comments/${c.id}`), b);
         assert.equal(path.split("?")[0], "/issues/10/comments");
         if (method === "GET") return w.all.slice(0, 100);
@@ -92,10 +94,12 @@ test("a run that dies before it kept what it told tells it again, and one that c
   await assert.rejects(w.go());
   w.failOn = "POST";
   await assert.rejects(w.go());
+  assert.ok(w.locked, "a run that failed closes the lock again");
   w.failOn = null;
   await w.go();
   await w.go();
   assert.equal(w.comments.length, 2);
+  assert.ok(w.locked);
 });
 
 test("a comment of somebody else that looks like the state is not read, and the state is found under a hundred words told since", async () => {

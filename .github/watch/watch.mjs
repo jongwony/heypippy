@@ -1,7 +1,8 @@
 // The watch outside the server: asks its public addresses and tells the owner once as one stops answering well and
 // once as it is well again. GitHub Actions runs it (../workflows/watch.yml). It speaks in the pull request that brought
-// it here, which is locked: this repository takes no issues. Each change is one comment there, which GitHub mails to
-// whom it names, and what it told last stands in its first comment, which it edits without a mail.
+// it here: this repository takes no issues. Each change is one comment there, which GitHub mails to whom it names, and
+// what it told last stands in its first comment, which it edits without a mail. That pull request is locked, for
+// others, and GitHub refuses the watch there too: it opens the lock for as long as it writes.
 
 /** What each address has to answer: a status, and for /v1/health what its faults mean. */
 export const TARGETS = [
@@ -50,15 +51,25 @@ export const BOT = "github-actions[bot]";
 export const run = async ({ fetch, pause, github, thread, owner, word }) => {
   const is = await look({ fetch, pause, word });
   // The oldest come first, so the one that keeps the state is on the first page however many follow.
+  const writes = async (work) => {
+    await github("DELETE", `/issues/${thread}/lock`);
+    try {
+      return await work();
+    } finally {
+      await github("PUT", `/issues/${thread}/lock`);
+    }
+  };
   const comments = await github("GET", `/issues/${thread}/comments?per_page=100`);
-  const own = comments.find((c) => c.user?.login === BOT && STATE.test(c.body ?? "")) ?? (await github("POST", `/issues/${thread}/comments`, { body: kept({}) }));
+  const own = comments.find((c) => c.user?.login === BOT && STATE.test(c.body ?? "")) ?? (await writes(() => github("POST", `/issues/${thread}/comments`, { body: kept({}) })));
   const was = JSON.parse(STATE.exec(own.body)[1]);
   const lines = changes(was, is);
   if (lines.length === 0) return [];
-  // The comment first: a run that dies between the two tells a change twice, never not at all.
-  await github("POST", `/issues/${thread}/comments`, { body: `@${owner}\n\n${lines.join("\n")}` });
-  await github("PATCH", `/issues/comments/${own.id}`, { body: kept(is) });
-  return lines;
+  return writes(async () => {
+    // The comment first: a run that dies between the two tells a change twice, never not at all.
+    await github("POST", `/issues/${thread}/comments`, { body: `@${owner}\n\n${lines.join("\n")}` });
+    await github("PATCH", `/issues/comments/${own.id}`, { body: kept(is) });
+    return lines;
+  });
 };
 
 if (process.argv[1] === import.meta.filename) {
