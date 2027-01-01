@@ -1,4 +1,4 @@
-name: watch
+name: 삐삐 서버 고장
 on:
   schedule:
     - cron: "3-59/10 * * * *"
@@ -15,15 +15,28 @@ concurrency:
   group: watch
 jobs:
   watch:
+    name: 삐삐 서버 확인
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    outputs:
+      told: ${{ steps.watch.outputs.told }}
     steps:
       - uses: actions/checkout@v7
         with:
           sparse-checkout: .github/watch
-      - run: node .github/watch/watch.mjs
+      - id: watch
+        run: node .github/watch/watch.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
           WATCH_WORD: ${{ secrets.WATCH_WORD }}
           WATCH_THREAD: "11"
+          WATCH_TELLS: fault
           WATCH_TRIAL: ${{ inputs.trial }}
+  tell:
+    needs: watch
+    if: needs.watch.outputs.told != ''
+    name: ${{ needs.watch.outputs.told }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: exit 1

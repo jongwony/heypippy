@@ -1,8 +1,11 @@
 // The watch outside the server: asks its public addresses and tells the owner once as one stops answering well and
-// once as it is well again. GitHub Actions runs it (../workflows/watch.yml). It speaks in the pull request that brought
-// it here: this repository takes no issues. Each change is one comment there, which GitHub mails to whom it names, and
-// what it told last stands in its first comment, which it edits without a mail. That pull request is locked, for
-// others, and GitHub refuses the watch there too: it opens the lock for as long as it writes.
+// once as it is well again. GitHub mails its owner a run that failed: the name of the workflow is the mail's subject,
+// the names of the jobs its text. So two workflows run this, one for each word, and each ends red when it tells:
+// ../workflows/watch.yml a fault, ../workflows/watch-end.yml its end. It writes the same into the pull request that
+// brought it here, for this repository takes no issues: what was told last stands in its first comment there, which it
+// edits. That pull request is locked, for others, and GitHub refuses the watch there too: it opens the lock for as long
+// as it writes.
+import { appendFileSync } from "node:fs";
 
 /** What each address has to answer: a status, and for /v1/health what its faults mean. */
 export const TARGETS = [
@@ -39,11 +42,11 @@ export const look = async ({ fetch, pause, word, trial = false }) => {
   return Object.fromEntries(targets.flatMap((t, i) => (again[i] === null ? [] : [[t.name, again[i]]])));
 };
 
-/** The lines to tell on the way from `was` to `is`, both by target name. A fault that only changed its words is not told again. */
-export const changes = (was, is) => [
-  ...Object.keys(is).filter((n) => !(n in was)).map((n) => `**${n}: 고장.** ${is[n]}.`),
-  ...Object.keys(was).filter((n) => !(n in is)).map((n) => `**${n}: 다시 정상입니다.**`),
-];
+/** What a run tells on the way from `was` to `is`, both by target name, and what it then keeps. A fault that only changed its words is not told again. */
+const TELLS = {
+  fault: (was, is) => ({ lines: Object.keys(is).filter((n) => !(n in was)).map((n) => `${n}: 고장. ${is[n]}.`), state: { ...is, ...was } }),
+  end: (was, is) => ({ lines: Object.keys(was).filter((n) => !(n in is)).map((n) => `${n}: 다시 정상입니다.`), state: Object.fromEntries(Object.entries(was).filter(([n]) => n in is)) }),
+};
 
 const kept = (state) =>
   `GitHub가 10분마다 삐삐 서버를 바깥에서 확인합니다. GitHub가 바쁘면 늦거나 건너뜁니다. 고장이 나면 한 번, 나으면 한 번 여기에 글을 답니다. 이 글은 지우거나 고치지 마세요.\n\n<!-- watch ${JSON.stringify(state)} -->`;
@@ -51,9 +54,8 @@ const kept = (state) =>
 /** Who writes the comments: the state is taken from nobody else's. */
 export const BOT = "github-actions[bot]";
 
-/** One run. `github(method, path, body)` calls the repository's REST API and gives its JSON; `thread` is the pull request's number; `owner` is named in each comment; `word` marks the visit for the server. */
-export const run = async ({ fetch, pause, github, thread, owner, word, trial }) => {
-  const is = await look({ fetch, pause, word, trial });
+/** One run, which `tells` a "fault" or an "end". `github(method, path, body)` calls the repository's REST API and gives its JSON; `thread` is the pull request's number; `owner` is named in each comment; `word` marks the visit for the server; `mail(lines)` has the lines mailed. */
+export const run = async ({ tells, fetch, pause, github, thread, owner, word, trial, mail }) => {
   // The oldest come first, so the one that keeps the state is on the first page however many follow.
   const writes = async (work) => {
     await github("DELETE", `/issues/${thread}/lock`);
@@ -64,20 +66,22 @@ export const run = async ({ fetch, pause, github, thread, owner, word, trial }) 
     }
   };
   const comments = await github("GET", `/issues/${thread}/comments?per_page=100`);
-  const own = comments.find((c) => c.user?.login === BOT && STATE.test(c.body ?? "")) ?? (await writes(() => github("POST", `/issues/${thread}/comments`, { body: kept({}) })));
-  const was = JSON.parse(STATE.exec(own.body)[1]);
-  const lines = changes(was, is);
+  const own = comments.find((c) => c.user?.login === BOT && STATE.test(c.body ?? "")) ?? (tells === "end" ? null : await writes(() => github("POST", `/issues/${thread}/comments`, { body: kept({}) })));
+  const was = own ? JSON.parse(STATE.exec(own.body)[1]) : {};
+  if (tells === "end" && Object.keys(was).length === 0) return [];
+  const { lines, state } = TELLS[tells](was, await look({ fetch, pause, word, trial }));
   if (lines.length === 0) return [];
   return writes(async () => {
-    // The comment first: a run that dies between the two tells a change twice, never not at all.
-    await github("POST", `/issues/${thread}/comments`, { body: `@${owner}\n\n${lines.join("\n")}` });
-    await github("PATCH", `/issues/comments/${own.id}`, { body: kept(is) });
+    // The mail first: a run that dies before it kept the change tells it twice, never not at all.
+    mail(lines);
+    await github("POST", `/issues/${thread}/comments`, { body: `@${owner}\n\n${lines.join("\n\n")}` });
+    await github("PATCH", `/issues/comments/${own.id}`, { body: kept(state) });
     return lines;
   });
 };
 
 if (process.argv[1] === import.meta.filename) {
-  const { GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_REPOSITORY_OWNER, WATCH_WORD, WATCH_THREAD, WATCH_TRIAL } = process.env;
+  const { GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_REPOSITORY_OWNER, WATCH_WORD, WATCH_THREAD, WATCH_TRIAL, WATCH_TELLS, GITHUB_OUTPUT } = process.env;
   const github = async (method, path, b) => {
     const r = await globalThis.fetch(`https://api.github.com/repos/${GITHUB_REPOSITORY}${path}`, {
       method,
@@ -87,6 +91,6 @@ if (process.argv[1] === import.meta.filename) {
     if (!r.ok) throw new Error(`GitHub ${method} ${path.split("?")[0]}: ${r.status}`);
     return r.status === 204 ? null : r.json();
   };
-  const told = await run({ fetch: globalThis.fetch, pause: () => new Promise((r) => setTimeout(r, 150_000)), github, thread: WATCH_THREAD, owner: GITHUB_REPOSITORY_OWNER, word: WATCH_WORD, trial: WATCH_TRIAL === "true" });
+  const told = await run({ tells: WATCH_TELLS, fetch: globalThis.fetch, pause: () => new Promise((r) => setTimeout(r, 150_000)), github, thread: WATCH_THREAD, owner: GITHUB_REPOSITORY_OWNER, word: WATCH_WORD, trial: WATCH_TRIAL === "true", mail: (lines) => appendFileSync(GITHUB_OUTPUT, `told=${lines.join(" ")}\n`) });
   console.log(told.length === 0 ? "nothing changed" : told.join("\n"));
 }
