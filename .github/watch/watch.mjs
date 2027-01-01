@@ -12,6 +12,8 @@ export const TARGETS = [
   { name: "알림 서버", url: "https://api.heypippy.com/v1/health", status: 200, faults: { store: "데이터베이스가 답하지 않음", minute: "매분 점검이 끝나지 않음", paused: "알림 발송이 멈춤", late: "깨워야 할 계정이 밀림", missed: "최근 알림이 아무에게도 닿지 않음" } },
   { name: "AI 연결 서버", url: "https://mcp.heypippy.com/.well-known/oauth-authorization-server", status: 200 },
   { name: "홈페이지", url: "https://heypippy.com/", status: 200 },
+  // The watch with a better clock than GitHub's, which mails by itself: here it is asked whether it still goes.
+  { name: "2분마다 도는 감시", url: "https://watch.heypippy.com/", status: 200, faults: { look: "10분 넘게 확인하지 않음", mail: "메일을 보내지 못함", store: "기억한 것을 읽지 못함" } },
 ];
 
 /** An address that is wrong on purpose: a run by hand with `trial` on tells it as a fault, and the next run without it as mended. */
@@ -22,7 +24,7 @@ const STATE = /<!-- watch (\{.*?\}) -->/;
 /** Null where the target answers well, else what is wrong in a few words. It never throws. */
 export const ask = async (target, fetch, word) => {
   try {
-    const r = await fetch(target.url + (target.faults && word ? `?watch=${word}` : ""), { signal: AbortSignal.timeout(20_000), redirect: "manual" });
+    const r = await fetch(target.url + (target === TARGETS[0] && word ? `?watch=${word}` : ""), { signal: AbortSignal.timeout(20_000), redirect: "manual" });
     if (r.status === target.status) return null;
     const faults = target.faults ? await r.json().then((b) => b?.faults, () => null) : null;
     const words = Array.isArray(faults) ? faults.map((f) => target.faults[f]).filter(Boolean) : [];
